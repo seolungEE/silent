@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a35">
+<title>SafeLink | 말하지 않아도, 안전하게</title>
+<style>
+:root{--navy:#071a35;--blue:#1457d9;--blue2:#3478f6;--red:#ef3947;--ink:#101828;--muted:#667085;--line:#e6eaf0;--soft:#f5f8fc;--white:#fff;--shadow:0 18px 55px rgba(8,28,61,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,"Pretendard","Noto Sans KR",Arial,sans-serif;color:var(--ink);background:#fff}button,input,textarea,select{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer}.topline{height:4px;background:linear-gradient(90deg,var(--blue) 0 72%,var(--red) 72%)}header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(230,234,240,.85)}.nav{max-width:1280px;margin:auto;height:76px;padding:0 28px;display:flex;align-items:center;gap:38px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:21px;letter-spacing:-.8px;white-space:nowrap}.brand-mark{width:34px;height:38px}.navlinks{display:flex;align-items:center;gap:27px;margin:auto;font-size:14px;font-weight:650;color:#344054}.navlinks a:hover,.navlinks button:hover{color:var(--blue)}.navlinks button,.nav-actions button{border:0;background:none;color:inherit}.nav-actions{display:flex;align-items:center;gap:16px;color:#344054}.icon-btn{position:relative;padding:8px;font-size:18px}.cart-count{position:absolute;top:0;right:0;background:var(--red);color:#fff;font-size:10px;border-radius:20px;padding:2px 5px}.lang{font-size:13px;font-weight:700}.menu-toggle{display:none;background:none;border:0;font-size:24px}
+.hero{background:radial-gradient(circle at 80% 40%,#1e4d92 0,#0b2a55 30%,#071a35 70%);color:#fff;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:540px;height:540px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-110px;top:-100px;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.02)}.hero-inner{max-width:1280px;min-height:650px;margin:auto;padding:100px 28px 90px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;position:relative;z-index:1}.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:#8db6ff;text-transform:uppercase}.hero h1{font-size:clamp(42px,5.4vw,72px);line-height:1.13;letter-spacing:-3px;margin:22px 0}.hero h1 em{font-style:normal;color:#8db6ff}.hero p{font-size:18px;line-height:1.8;color:#d5e1f3;max-width:560px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.btn{border:1px solid transparent;border-radius:999px;padding:14px 23px;font-weight:750;font-size:14px;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-primary{background:var(--blue2);color:white}.btn-primary:hover{background:#1d62e7;transform:translateY(-2px)}.btn-light{background:#fff;color:var(--navy)}.btn-outline{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}.btn-outline:hover{background:rgba(255,255,255,.1)}.hero-note{margin-top:22px;font-size:12px!important;color:#9fb4d2!important}.device-wrap{display:flex;justify-content:center;align-items:center;position:relative;min-height:430px}.halo{position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(70,132,255,.12);border:1px solid rgba(161,194,255,.25);box-shadow:0 0 90px rgba(54,124,255,.2)}.device{width:240px;height:390px;background:linear-gradient(145deg,#fff,#dfe7f4);border-radius:38px;padding:17px;box-shadow:0 35px 80px rgba(0,0,0,.42);transform:rotate(-7deg);position:relative;z-index:2}.device-screen{height:100%;border-radius:25px;background:linear-gradient(160deg,#f8fbff,#e7eef9);padding:22px 15px;color:var(--navy);display:flex;flex-direction:column;align-items:center}.device-top{width:62px;height:6px;border-radius:9px;background:#b5c1d1;margin-bottom:28px}.device-screen small{font-size:10px;color:#667085;font-weight:800;letter-spacing:1px}.sos-button{margin:23px 0 14px;width:142px;height:142px;border-radius:50%;border:9px solid #ffd6d9;background:linear-gradient(145deg,#ff5360,#d91e32);color:#fff;font-size:28px;font-weight:900;box-shadow:0 10px 24px rgba(239,57,71,.3),inset 0 2px 5px rgba(255,255,255,.3)}.sos-button:active{transform:scale(.96)}.device-screen strong{font-size:13px}.device-screen p{font-size:10px;color:#667085;text-align:center;line-height:1.5;margin:7px 0}.device-status{display:flex;gap:6px;margin-top:auto;font-size:9px;color:#28734b}.device-status span{width:6px;height:6px;background:#22a06b;border-radius:50%;display:inline-block}.float-card{position:absolute;z-index:3;background:#fff;color:var(--ink);padding:14px 17px;border-radius:16px;box-shadow:var(--shadow);font-size:12px}.float-card b{display:block;font-size:13px;margin-bottom:4px}.float-one{top:55px;right:0}.float-two{bottom:48px;left:0}.section{padding:100px 28px}.container{max-width:1180px;margin:auto}.section-head{max-width:700px;margin-bottom:48px}.section-head.center{text-align:center;margin-left:auto;margin-right:auto}.kicker{color:var(--blue);font-size:12px;font-weight:850;letter-spacing:1.8px}.section h2{font-size:clamp(30px,4vw,46px);letter-spacing:-1.8px;line-height:1.2;margin:14px 0}.section-head p,.lead{color:var(--muted);font-size:16px;line-height:1.8}.vision{background:var(--soft)}.vision-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.vision-visual{min-height:380px;border-radius:28px;background:linear-gradient(145deg,#0c2a55,#1b5cc4);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.vision-visual:before,.vision-visual:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.16);border-radius:50%;width:310px;height:310px}.vision-visual:after{width:420px;height:420px}.vision-symbol{width:150px;z-index:1;filter:drop-shadow(0 12px 25px rgba(0,0,0,.25))}.vision-copy h3{font-size:26px;line-height:1.45;letter-spacing:-1px}.vision-copy p{color:var(--muted);line-height:1.9}.values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}.value{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px}.value b{display:block;margin-bottom:7px}.value span{font-size:12px;color:var(--muted);line-height:1.6}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{border:1px solid var(--line);border-radius:22px;padding:28px;min-height:245px;transition:.25s}.feature:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c7d8f7}.feature-icon{width:48px;height:48px;border-radius:15px;background:#edf4ff;color:var(--blue);display:grid;place-items:center;font-size:22px;margin-bottom:22px}.feature h3{font-size:19px;margin:0 0 10px}.feature p{color:var(--muted);line-height:1.7;font-size:14px;margin:0}.demo{background:var(--navy);color:#fff}.demo .section-head p{color:#bac9df}.demo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}.demo-panel{background:#fff;color:var(--ink);border-radius:25px;padding:30px;box-shadow:0 25px 60px rgba(0,0,0,.2)}.demo-panel h3{margin:0 0 6px}.demo-panel>p{font-size:13px;color:var(--muted);margin:0 0 22px}.demo-sos{width:112px;height:112px;border-radius:50%;background:linear-gradient(145deg,#ff5360,#d91e32);color:white;border:8px solid #ffe1e4;font-size:23px;font-weight:900;display:block;margin:18px auto;box-shadow:0 8px 20px #ef394733}.demo-sos:active{transform:scale(.96)}.demo-caption{text-align:center;color:#667085;font-size:12px}.demo-log{margin-top:22px;border-radius:14px;background:#f5f7fb;padding:16px;min-height:110px;font-size:13px;line-height:1.7;color:#475467}.demo-log b{color:var(--blue)}.demo-choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{border:1px solid #d6deeb;background:white;border-radius:999px;padding:9px 13px;font-size:12px;color:#344054}.chip:hover,.chip.selected{background:#eaf1ff;border-color:#9bbcff;color:#174db1}.timeline{border-left:2px solid #d9e4f5;margin-left:10px;padding-left:28px}.timeline-item{position:relative;padding:0 0 30px}.timeline-item:before{content:"";position:absolute;left:-36px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--blue);border:4px solid #eaf1ff}.timeline-item small{font-size:12px;color:var(--blue);font-weight:850}.timeline-item h3{margin:7px 0;font-size:18px}.timeline-item p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}.history-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:90px}.business{background:#eef4ff}.business-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.business-card{background:#fff;border-radius:25px;padding:32px;box-shadow:var(--shadow)}.business-card h3{font-size:23px;margin:0 0 12px}.business-card p{color:var(--muted);line-height:1.7}.business-list{list-style:none;padding:0;margin:22px 0}.business-list li{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.business-list li:before{content:"✓";color:var(--blue);font-weight:900;margin-right:10px}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}.contact-info{background:var(--soft);border-radius:22px;padding:28px}.contact-info h3{margin-top:0}.contact-info p{color:var(--muted);font-size:14px;line-height:1.7}.form{display:grid;gap:14px}.form label{font-size:13px;font-weight:750}.form input,.form textarea,.form select{width:100%;border:1px solid #d9e0ea;border-radius:12px;padding:13px 14px;margin-top:7px;outline:none;background:white}.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1457d91a}.form textarea{min-height:120px;resize:vertical}.form-note{font-size:11px;color:#98a2b3;line-height:1.6}.faq{max-width:850px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:19px 0}.faq summary{font-weight:750;cursor:pointer;list-style:none}.faq summary:after{content:"＋";float:right;color:var(--blue)}.faq details[open] summary:after{content:"－"}.faq details p{color:var(--muted);line-height:1.8;font-size:14px}.cta{background:linear-gradient(110deg,#0a2450,#174da0);color:#fff;text-align:center;padding:75px 24px}.cta h2{font-size:clamp(30px,4vw,44px);margin:0 0 15px;letter-spacing:-1px}.cta p{color:#c7d8f4;line-height:1.7}.cta .btn{margin-top:15px}
+footer{background:#061329;color:#d9e3f2;padding:55px 28px 28px}.footer-inner{max-width:1180px;margin:auto}.footer-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:40px}.footer-brand p{color:#91a4c0;font-size:13px;line-height:1.7}.footer-links{display:flex;gap:65px;flex-wrap:wrap}.footer-links div{display:grid;gap:12px;font-size:13px;color:#aebed4}.footer-links b{color:#fff;margin-bottom:5px}.copyright{border-top:1px solid #20314b;padding-top:22px;color:#8194b0;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal-backdrop{position:fixed;inset:0;background:rgba(3,13,29,.6);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}.modal-backdrop.show{display:flex}.modal{background:#fff;border-radius:24px;width:min(460px,100%);padding:30px;position:relative;box-shadow:0 30px 90px #0004}.modal-close{position:absolute;right:18px;top:15px;border:0;background:none;font-size:24px;color:#667085}.modal h2{margin:0 0 8px;font-size:25px}.modal>p{color:var(--muted);font-size:13px;line-height:1.6}.modal-tabs{display:flex;background:#f1f4f8;border-radius:12px;padding:4px;margin:20px 0}.modal-tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;font-weight:700;color:#667085}.modal-tabs button.active{background:white;color:var(--blue);box-shadow:0 2px 7px #0001}.modal .form{gap:12px}.cart-drawer{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);background:#fff;z-index:110;box-shadow:-20px 0 60px #0002;padding:28px;transform:translateX(110%);transition:.3s;display:flex;flex-direction:column}.cart-drawer.open{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer-head h2{margin:0}.drawer-head button{border:0;background:none;font-size:24px}.cart-item{display:flex;gap:15px;padding:20px 0;border-bottom:1px solid var(--line)}.cart-thumb{width:68px;height:68px;border-radius:14px;background:#eaf1ff;display:grid;place-items:center;font-size:25px}.cart-item b{font-size:14px}.cart-item small{display:block;color:var(--muted);margin-top:5px}.cart-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:20px}.cart-bottom p{display:flex;justify-content:space-between;font-weight:800}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#101828;color:white;padding:13px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:150;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-nav{display:none}
+@media(max-width:900px){.nav{gap:15px}.navlinks{gap:14px;font-size:12px}.hero-inner{grid-template-columns:1fr;min-height:auto;padding-top:75px;text-align:center}.hero p{margin:auto}.actions{justify-content:center}.device-wrap{min-height:420px}.vision-grid,.demo-grid,.business-grid,.contact-grid,.history-layout{grid-template-columns:1fr;gap:35px}.history-layout{gap:20px}.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.nav{height:66px;padding:0 18px}.navlinks{display:none}.menu-toggle{display:block}.nav-actions{margin-left:auto;gap:7px}.lang{display:none}.hero-inner{padding:65px 20px 55px}.hero h1{letter-spacing:-1.8px}.hero p{font-size:15px}.device-wrap{transform:scale(.88);margin:-20px 0}.section{padding:72px 20px}.features{grid-template-columns:1fr}.values{grid-template-columns:1fr}.vision-visual{min-height:300px}.footer-links{gap:30px}.float-one{right:-10px}.float-two{left:-8px}.mobile-nav{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:15px 22px;box-shadow:var(--shadow)}.mobile-nav.open{display:grid;gap:0}.mobile-nav a,.mobile-nav button{padding:13px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-weight:700;color:#344054}.demo-panel{padding:22px}}
+
+/* ===== v2 additions ===== */
+html{scroll-padding-top:92px}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.skip-link{position:absolute;left:-999px;top:0;background:#fff;color:var(--navy);padding:12px 18px;z-index:200;font-weight:700;border-radius:0 0 10px 0}.skip-link:focus{left:0}
+.navlinks a.active{color:var(--blue);box-shadow:0 2px 0 var(--blue)}
+.cart-count{background:#c81e2d}.form-note,.business-card small{color:#667085!important}
+.products-sec{background:var(--soft)}.products{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.product-card{background:#fff;display:flex;flex-direction:column}
+.p-visual{height:220px;border-radius:16px;background:linear-gradient(145deg,#0c2a55,#1b5cc4);display:grid;place-items:center;margin-bottom:20px}.p-visual svg{height:180px;width:auto}
+.p-status{display:inline-block;align-self:flex-start;font-size:12px;font-weight:800;color:var(--blue);background:#edf4ff;border-radius:999px;padding:5px 11px;margin-bottom:12px}
+.p-points{list-style:none;padding:0;margin:14px 0 0;font-size:14px;color:#344054}.p-points li{padding:5px 0}.p-points li:before{content:"✓";color:var(--blue);font-weight:900;margin-right:8px}
+.p-price{font-size:22px;font-weight:850;margin:18px 0 14px;margin-top:auto;padding-top:18px}.p-price small{font-size:12px;font-weight:600;color:var(--muted);margin-left:6px}
+.p-actions{display:flex;gap:10px;flex-wrap:wrap}.p-actions .btn{flex:1;min-width:130px}
+.btn-line{border-color:#c7d8f7;color:var(--blue);background:#fff}.btn-line:hover{background:#eaf1ff}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.p-note{margin-top:22px;font-size:12px;color:var(--muted);line-height:1.7}
+.modal{max-height:92vh;overflow-y:auto}.modal-product{width:min(640px,100%)}.modal-product h2{margin:4px 0 8px}.modal-product h3{font-size:15px;margin:20px 0 6px}.modal-product ul{margin:0;padding-left:20px;font-size:14px;line-height:1.8;color:#344054}.modal-product .p-visual{height:200px}.modal-product .btn{width:100%;margin-top:14px}
+.cart-drawer{visibility:hidden;transition:transform .3s,visibility 0s .3s}.cart-drawer.open{visibility:visible;transition:transform .3s,visibility 0s}
+.cart-list{flex:1;overflow-y:auto;min-height:0}.cart-item .ci-body{flex:1;min-width:0}.ci-line{font-weight:800;font-size:14px;white-space:nowrap}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:8px}.qty button{border:0;background:none;width:40px;height:40px;font-size:18px;color:var(--navy);border-radius:50%}.qty button:disabled{opacity:.35;cursor:not-allowed}.qty span{min-width:28px;text-align:center;font-size:14px;font-weight:700}
+.ci-remove{border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;padding:10px 6px}
+.cart-empty{text-align:center;padding:50px 10px;color:var(--muted);font-size:14px;line-height:1.7}.cart-empty b{display:block;color:var(--ink);font-size:16px;margin:10px 0 6px}
+.cart-bottom p.cart-note{display:block;font-weight:500;font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 12px}.cart-bottom p{margin:8px 0}
+.field-error{display:block;color:#b42318;font-size:12px;font-weight:600;margin-top:6px}.form [aria-invalid="true"]{border-color:#b42318}
+.footer-legal a{color:inherit}.footer-legal a:hover{text-decoration:underline}
+@media(max-width:650px){.products{grid-template-columns:1fr}.cart-drawer{padding:20px}.modal{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* ===== v3: 시나리오 모드 ===== */
+.sim-hint{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.6}
+.sc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sc-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px;text-align:left;transition:.2s;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.sc-card:hover{border-color:#9bbcff;background:#f5f9ff;transform:translateY(-2px)}.sc-ico{font-size:26px}.sc-card b{font-size:14px}.sc-card small{color:var(--muted);font-size:12px}
+.sc-meta{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--muted);margin-top:6px}
+.sim-sum{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-top:14px}.sim-link{border:0;background:none;color:var(--blue);font-size:12px;text-decoration:underline;padding:6px}
+.sim-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sim-head small{display:block;color:var(--muted);font-size:11px}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.meter{font-size:12px;font-weight:700}.meter .bar{height:8px;border-radius:9px;background:#e6ebf3;margin-top:5px;overflow:hidden}.meter .bar i{display:block;height:100%;background:var(--blue2);transition:width .4s}.meter.low .bar i{background:var(--red)}
+.sim-ev{font-size:12px;background:#fff6e5;color:#7a4b00;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.sim-scene{background:#f5f7fb;border-radius:14px;padding:16px;font-size:14px;line-height:1.8;color:#1d2939}
+.sim-log{display:grid;gap:8px;margin:12px 0}.bub{max-width:88%;padding:9px 13px;border-radius:14px;font-size:13px;line-height:1.6;animation:pop .3s}.bub.me{justify-self:end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}.bub.them{justify-self:start;background:#eaf1ff;color:#17315f;border-bottom-left-radius:4px}.bub.sys{justify-self:center;color:var(--muted);font-size:12px;padding:2px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.sim-choices{display:grid;gap:8px}.sim-choice{text-align:left;border:1px solid #d6deeb;background:#fff;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;color:#1d2939;display:flex;gap:10px;align-items:flex-start}.sim-choice:hover{background:#eaf1ff;border-color:#9bbcff}.sim-choice kbd{font:inherit;font-size:11px;font-weight:800;color:var(--blue);background:#edf4ff;border-radius:6px;padding:2px 7px}
+.end-card{text-align:center}.end-card h4{font-size:20px;margin:6px 0 12px}.end-card p{font-size:14px;line-height:1.8;color:#475467;text-align:left}
+.grade{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;margin:4px auto 10px;font-size:40px;font-weight:900;color:#fff}.g-S{background:linear-gradient(145deg,#f5b400,#e08700);color:#3d2a00}.g-A{background:var(--blue)}.g-B{background:#1b7f55}.g-C{background:#667085}
+.end-tone{font-size:12px;font-weight:800;color:var(--muted)}
+.learn{background:#eaf1ff;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.7;color:#17315f;text-align:left;margin:12px 0}
+.end-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+@media(max-width:650px){.sc-grid{grid-template-columns:1fr}.meters{grid-template-columns:1fr}}
+
+/* ===== v4: SOS 과열 폭발 ===== */
+.sos-button,.demo-sos,.p-visual svg{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.p-visual svg{cursor:pointer}
+.sosfx-gone{background:radial-gradient(circle,#2b0b11 0,#4a141c 40%,rgba(74,20,28,.5) 62%,rgba(74,20,28,0) 74%)!important;border-color:transparent!important;color:transparent!important;box-shadow:inset 0 0 24px rgba(0,0,0,.35)!important;filter:none!important;pointer-events:none}
+.sosfx-gone svg{opacity:0}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}img,svg{-webkit-user-drag:none}
+
+/* ===== v4: 스크롤 연동 애니메이션 ===== */
+.story{background:linear-gradient(180deg,#071a35,#0a2450);color:#fff}
+.story-track{height:520vh;position:relative}
+.story-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:92px 20px 28px;overflow:hidden}
+.story-head{text-align:center}.story-head .kicker{color:#8db6ff}.story-head h2{font-size:clamp(24px,3.4vw,38px);letter-spacing:-1.2px;margin:8px 0 0}
+#stSvg{flex:1 1 auto;min-height:0;width:100%;max-width:1000px}
+.story-cap{text-align:center;min-height:100px;max-width:560px;transition:opacity .25s}.story-cap.sw{opacity:0}
+.story-cap small{font-size:12px;font-weight:850;letter-spacing:2px;color:#8db6ff}.story-cap b{display:block;font-size:22px;margin:4px 0 6px}.story-cap p{margin:0;color:#bac9df;font-size:14px;line-height:1.7}
+.story-dots{display:flex;gap:8px}.story-dots i{width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.25);transition:.3s}.story-dots i.on{width:26px;background:#3478f6}
+.story-hint{font-size:11px;color:#9fb4d2}
+.story-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#3478f6,#ef3947)}
+.scrub{transition-property:box-shadow,border-color,transform,background-color!important}
+@media(prefers-reduced-motion:reduce){.story-track{height:auto}.story-sticky{position:static;height:auto;min-height:100vh}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#home">본문 바로가기</a>
+<div class="topline"></div>
+<header>
+ <nav class="nav" aria-label="주 메뉴">
+  <a class="brand" href="#home" aria-label="SafeLink 홈">
+   <svg class="brand-mark" viewBox="0 0 50 56" aria-hidden="true"><path d="M25 3 45 11v15c0 13-8 21-20 27C13 47 5 39 5 26V11L25 3Z" fill="#1457d9"/><path d="M25 11 38 16v10c0 9-5 15-13 20-8-5-13-11-13-20V16l13-5Z" fill="none" stroke="white" stroke-width="2"/><circle cx="25" cy="22" r="5" fill="white"/><path d="M16 36c1-6 5-9 9-9s8 3 9 9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/><path d="m37 9 7 2v7" fill="none" stroke="#ef3947" stroke-width="4" stroke-linecap="round"/></svg>
+   SafeLink
+  </a>
+  <div class="navlinks">
+   <a href="#service" data-ko="서비스" data-en="Services">서비스</a><a href="#products" data-ko="제품" data-en="Products">제품</a><a href="#vision" data-ko="회사소개" data-en="About us">회사소개</a><a href="#business" data-ko="비즈니스" data-en="Business">비즈니스</a><a href="#support" data-ko="고객지원" data-en="Support">고객지원</a>
+  </div>
+  <div class="nav-actions">
+   <button class="lang" id="langBtn" onclick="toggleLang()">KR / EN</button>
+   <button class="icon-btn" onclick="openModal('login')" aria-label="로그인">♙</button>
+   <button class="icon-btn" id="cartBtn" onclick="toggleCart()" aria-label="장바구니 (0개)" aria-haspopup="dialog">🛒<span class="cart-count" id="cartCount" hidden>0</span></button>
+  </div>
+  <button class="menu-toggle" id="menuToggle" onclick="toggleMobile()" aria-label="메뉴" aria-expanded="false" aria-controls="mobileNav">☰</button>
+ </nav>
+ <div class="mobile-nav" id="mobileNav"><a href="#service" data-ko="서비스" data-en="Services">서비스</a><a href="#products" data-ko="제품" data-en="Products">제품</a><a href="#vision" data-ko="회사소개" data-en="About us">회사소개</a><a href="#business" data-ko="비즈니스" data-en="Business">비즈니스</a><a href="#support" data-ko="고객지원" data-en="Support">고객지원</a><button onclick="openModal('login');setMobile(false)">로그인 / 회원가입</button><button onclick="toggleLang();setMobile(false)">KR / EN</button></div>
+</header>
+<main id="home" tabindex="-1">
+<section class="hero">
+ <div class="hero-inner">
+  <div>
+   <div class="eyebrow">COMMUNICATION WITHOUT VOICE</div>
+   <h1 data-ko="말하지 않아도,<br><em>안전하게.</em>" data-en="Safe, even when<br><em>you can't speak.</em>">말하지 않아도,<br><em>안전하게.</em></h1>
+   <p data-ko="위급한 순간, 목소리 대신 당신의 신호가 먼저 도착하도록. SafeLink는 누구나 소리 없이 도움을 요청하고, 필요한 정보를 주고받을 수 있는 새로운 긴급 소통 경험을 만듭니다." data-en="When every second matters, your signal should arrive without your voice. SafeLink creates a new emergency communication experience where anyone can ask for help and exchange essential information silently.">위급한 순간, 목소리 대신 당신의 신호가 먼저 도착하도록. SafeLink는 누구나 소리 없이 도움을 요청하고, 필요한 정보를 주고받을 수 있는 새로운 긴급 소통 경험을 만듭니다.</p>
+   <div class="actions"><a href="#service" class="btn btn-primary" data-ko="서비스 알아보기 →" data-en="Explore services →">서비스 알아보기 →</a><a href="#demo" class="btn btn-outline" data-ko="인터랙션 체험하기" data-en="Try the interaction">인터랙션 체험하기</a></div>
+   <p class="hero-note" data-ko="※ 아래 SOS 체험은 실제 신고·출동이 발생하지 않는 시뮬레이션입니다." data-en="※ This SOS demo is a simulation. It does not contact emergency services.">※ 아래 SOS 체험은 실제 신고·출동이 발생하지 않는 시뮬레이션입니다.</p>
+  </div>
+  <div class="device-wrap">
+   <div class="halo"></div><div class="float-card float-one"><b>● 연결 상태 양호</b>지정 연락처와 연결 준비 완료</div>
+   <div class="device"><div class="device-screen"><div class="device-top"></div><small>SAFELINK COMMUNICATOR</small><button class="sos-button" onclick="demoSOS()">SOS</button><strong>도움이 필요하신가요?</strong><p>버튼을 눌러<br>도움 요청을 시작하세요.</p><div class="device-status"><span></span> 안전 연결 대기 중</div></div></div>
+   <div class="float-card float-two"><b>↗ 양방향 소통</b>상황 전달부터 응답까지</div>
+  </div>
+ </div>
+</section>
+<section class="story" id="story" aria-label="SafeLink 작동 방식"><div class="story-track" id="stTrack"><div class="story-sticky">
+<div class="story-head"><div class="kicker">HOW IT WORKS</div><h2>스크롤하면, 신호가 전달됩니다.</h2></div>
+<svg id="stSvg" viewBox="0 0 1000 460" role="img" aria-label="SOS 신호가 보호자에게 전달되고 구급차가 도착하는 과정을 보여주는 애니메이션">
+<g id="stSky" fill="rgba(255,255,255,.06)"><rect x="-60" y="240" width="70" height="160"/><rect x="40" y="250" width="70" height="150"/><rect x="130" y="200" width="60" height="200"/><rect x="330" y="280" width="90" height="120"/><rect x="450" y="220" width="70" height="180"/><rect x="560" y="270" width="100" height="130"/><rect x="690" y="210" width="60" height="190"/><rect x="880" y="260" width="80" height="140"/><rect x="990" y="230" width="70" height="170"/></g>
+<line x1="0" y1="400" x2="1000" y2="400" stroke="rgba(255,255,255,.25)" stroke-width="2"/><line x1="0" y1="430" x2="1000" y2="430" stroke="rgba(255,255,255,.18)" stroke-width="3" stroke-dasharray="26 22"/>
+<path d="M250 250Q490 80 725 250" fill="none" stroke="rgba(141,182,255,.35)" stroke-width="2" stroke-dasharray="6 8"/>
+<path id="stTrail" d="M250 250Q490 80 725 250" fill="none" stroke="#6ea2ff" stroke-width="3" stroke-linecap="round"/>
+<g id="stRings" fill="none" stroke="#ef3947" stroke-width="3"><circle cx="200" cy="290" r="30"/><circle cx="200" cy="290" r="30"/><circle cx="200" cy="290" r="30"/></g>
+<text x="200" y="172" text-anchor="middle" font-size="14" fill="#9fb4d2">나의 SafeLink</text><text x="800" y="152" text-anchor="middle" font-size="14" fill="#9fb4d2">보호자</text>
+<g id="stP1"><rect x="150" y="190" width="100" height="190" rx="18" fill="#eef3fb" stroke="#c9d6ea" stroke-width="3"/><rect x="176" y="206" width="48" height="4" rx="2" fill="#b5c1d1"/><g id="stSos"><circle r="30" fill="#ef3947"/><text y="6" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">SOS</text></g></g>
+<g id="stP2"><rect x="725" y="170" width="150" height="220" rx="20" fill="#eef3fb" stroke="#c9d6ea" stroke-width="3"/><rect x="775" y="184" width="50" height="4" rx="2" fill="#b5c1d1"/>
+<g id="stB1"><rect x="737" y="215" width="106" height="28" rx="10" fill="#dbe7ff"/><text x="747" y="233" font-size="11" fill="#17315f">어디가 불편해요?</text></g>
+<g id="stB2"><rect x="763" y="256" width="100" height="28" rx="10" fill="#1457d9"/><text x="773" y="274" font-size="11" fill="#fff">가슴 통증 · 숨참</text></g>
+<g id="stB3"><rect x="737" y="297" width="120" height="28" rx="10" fill="#dbe7ff"/><text x="747" y="315" font-size="11" fill="#17315f">119에 연락했어요</text></g>
+<g id="stBadge"><circle cx="875" cy="170" r="14" fill="#ef3947"/><text x="875" y="175" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">!</text></g></g>
+<circle id="stDot" r="8" fill="#fff" stroke="#6ea2ff" stroke-width="3"/>
+<g id="stAmb"><g transform="scale(-1,1)"><text text-anchor="middle" font-size="62">🚑</text></g><text id="stSiren" text-anchor="middle" font-size="26" y="-62">🚨</text></g>
+<text id="stOk" x="500" y="60" text-anchor="middle" font-size="22" font-weight="800" fill="#7ee0a7">✓ 도움이 도착했어요</text>
+</svg>
+<div class="story-cap" id="stCap" aria-live="polite"><small id="capNo"></small><b id="capT"></b><p id="capD"></p></div>
+<div class="story-dots" id="stDots"><i></i><i></i><i></i><i></i></div>
+<div class="story-hint" id="stHint">↓ 스크롤해서 재생 · 멈추면 그 자리에서 멈춰요 (연출 화면, 실제 구조 출동을 보장하지 않습니다)</div>
+<div class="story-bar" id="stBar"></div></div></div></section>
+<section class="section vision" id="vision">
+ <div class="container vision-grid">
+  <div class="vision-visual"><svg class="vision-symbol" viewBox="0 0 100 116" aria-hidden="true" focusable="false"><path d="M50 4 92 20v31c0 28-17 47-42 61C25 98 8 79 8 51V20L50 4Z" fill="#fff"/><circle cx="50" cy="42" r="11" fill="#1457d9"/><path d="M30 76c2-14 10-21 20-21s18 7 20 21" fill="none" stroke="#1457d9" stroke-width="7" stroke-linecap="round"/><path d="m73 18 12 4v12" fill="none" stroke="#ef3947" stroke-width="6" stroke-linecap="round"/></svg></div>
+  <div class="vision-copy"><div class="kicker">OUR VISION</div><h2>안전은 목소리의 크기로<br>결정되어서는 안 됩니다.</h2><h3>누구나 자신의 방식으로<br>도움을 요청할 수 있는 세상.</h3><p>청각·언어장애인, 독거노인, 일시적으로 말을 하기 어려운 사람까지. SafeLink는 위급한 순간의 소통 장벽을 낮추고, 도움이 필요한 사람과 도움을 줄 수 있는 사람을 더 명확하게 연결합니다.</p>
+   <div class="values"><div class="value"><b>접근성</b><span>말하지 않아도 이용할 수 있는 설계</span></div><div class="value"><b>신뢰</b><span>필요한 정보를 정확하게 전달</span></div><div class="value"><b>연결</b><span>요청 이후에도 이어지는 양방향 소통</span></div></div>
+  </div>
+ </div>
+</section>
+<section class="section" id="service">
+ <div class="container">
+  <div class="section-head"><div class="kicker">OUR SOLUTION</div><h2>도움 요청에서 상황 전달까지,<br>하나의 연결로.</h2><p>SafeLink는 단순한 알림을 넘어, 위급 상황에서 필요한 정보와 응답이 오갈 수 있도록 설계된 비음성 긴급 소통 플랫폼입니다.</p></div>
+  <div class="features">
+   <article class="feature"><div class="feature-icon">◉</div><h3>원터치 SOS</h3><p>복잡한 조작 없이 버튼 하나로 사전에 지정한 보호자와 연락처에 도움 요청을 전달합니다.</p></article>
+   <article class="feature"><div class="feature-icon">⌖</div><h3>위치·사전정보 공유</h3><p>사용자가 동의해 등록한 위치 및 필요한 사전정보를 긴급 연락 과정에서 전달할 수 있습니다.</p></article>
+   <article class="feature"><div class="feature-icon">▤</div><h3>양방향 문자 소통</h3><p>상황을 문자와 선택형 응답으로 전달하고, 질문을 받아 추가 정보를 주고받습니다.</p></article>
+   <article class="feature"><div class="feature-icon">⌚</div><h3>웨어러블 연동</h3><p>휴대가 쉬운 웨어러블 기기와 연동해 필요한 순간 더 빠르게 접근할 수 있도록 합니다.</p></article>
+   <article class="feature"><div class="feature-icon">♧</div><h3>보호자 연결</h3><p>가족과 지정 연락처가 요청 상태를 확인하고, 사용자의 상황을 파악하도록 돕습니다.</p></article>
+   <article class="feature"><div class="feature-icon">▣</div><h3>기관용 관리 솔루션</h3><p>복지시설·학교·기업 등에서 구성원 안전 확인과 대응 소통을 지원하는 B2B 서비스입니다.</p></article>
+  </div>
+ </div>
+</section>
+<section class="section products-sec" id="products">
+ <div class="container">
+  <div class="section-head"><div class="kicker">PRODUCTS</div><h2 data-ko="신호를 담은<br>SafeLink 제품 라인업" data-en="The SafeLink<br>product lineup">신호를 담은<br>SafeLink 제품 라인업</h2><p data-ko="SafeLink가 구상하고 있는 제품 콘셉트를 소개합니다. 모든 제품은 기획·시제품 단계이며 세부 사양은 확정되지 않았습니다." data-en="Product concepts SafeLink is exploring. All products are in the planning or prototype stage and specifications are not final.">SafeLink가 구상하고 있는 제품 콘셉트를 소개합니다. 모든 제품은 기획·시제품 단계이며 세부 사양은 확정되지 않았습니다.</p></div>
+  <div class="products" id="productGrid"></div>
+  <p class="p-note">※ 표시된 가격은 예시이며, 실제 판매·주문·결제·배송은 제공되지 않습니다. 장바구니는 화면 체험용으로 이 브라우저에만 임시 저장됩니다.</p>
+ </div>
+</section>
+<section class="section demo" id="demo">
+ <div class="container demo-grid">
+  <div class="section-head"><div class="kicker">EXPERIENCE SAFELINK</div><h2>말 대신, 신호를 보내보세요.</h2><p>대표 인터랙션: SOS 버튼을 누르면 요청 상태가 바뀌고, 상황 선택과 응답 과정을 체험할 수 있습니다. 시나리오 모드에서는 4가지 상황에서 직접 선택하며 서로 다른 결말을 만날 수 있습니다. 실제 긴급기관이나 연락처에는 연결되지 않습니다.</p></div>
+  <div class="demo-panel"><h3>SafeLink Communicator</h3><p>시뮬레이션 · 데모 모드 — 실제 신고·출동은 발생하지 않습니다.</p><div class="modal-tabs" role="group" aria-label="체험 모드"><button type="button" id="tabStory" class="active" aria-pressed="true" onclick="setSimMode('story')">시나리오 모드</button><button type="button" id="tabQuick" aria-pressed="false" onclick="setSimMode('quick')">빠른 체험</button></div><div id="storyMode"></div><div id="quickMode" hidden><div id="demoStage"><button class="demo-sos" onclick="demoSOS()">SOS</button><div id="demoStatus"><div class="demo-caption">버튼을 눌러 가상 도움 요청을 시작하세요</div></div></div><div class="demo-log" id="demoLog" aria-live="polite">시스템 대기 중입니다.<br>사용자의 조작에 따라 체험 화면이 변경됩니다.</div></div></div>
+ </div>
+</section>
+<section class="section" id="history">
+ <div class="container history-layout">
+  <div class="section-head"><div class="kicker">OUR JOURNEY</div><h2>작은 신호에서<br>더 큰 안전망으로.</h2><p>SafeLink의 여정은 누구나 위급한 순간에 소외되지 않아야 한다는 문제의식에서 시작합니다.</p></div>
+  <div class="timeline">
+   <div class="timeline-item"><small>2026 · IDEA</small><h3>문제 발견과 서비스 기획</h3><p>음성 중심의 긴급 신고 체계에서 소통에 어려움을 겪는 사용자의 불편을 발견하고 비음성 긴급 소통 서비스를 기획합니다.</p></div>
+   <div class="timeline-item"><small>2026 · PROTOTYPE</small><h3>핵심 기능 프로토타입</h3><p>원터치 SOS, 지정 연락처 알림, 위치 공유, 선택형 응답 등 핵심 사용 흐름을 구체화합니다.</p></div>
+   <div class="timeline-item"><small>2027 · PILOT</small><h3>기관 협력 및 시범 운영 목표</h3><p>복지기관과 사용자 의견을 바탕으로 접근성과 신뢰성을 검증하는 시범 운영을 추진합니다.</p></div>
+   <div class="timeline-item"><small>FUTURE</small><h3>일상 속 안전 연결망으로</h3><p>웨어러블과 기관 솔루션으로 연결 범위를 넓히고, 더 많은 환경에서 비음성 소통을 지원합니다.</p></div>
+  </div>
+ </div>
+</section>
+<section class="section business" id="business">
+ <div class="container business-grid">
+  <div><div class="kicker">BUSINESS SOLUTION</div><h2>개인부터 기관까지,<br>안전한 연결을 설계합니다.</h2><p class="lead">SafeLink는 개인 사용자와 가족을 위한 서비스에서 출발해 복지시설·학교·기업 등 다양한 기관의 안전 소통 환경으로 확장합니다.</p><a href="#contact" class="btn btn-primary">비즈니스 문의하기 →</a></div>
+  <div class="business-card"><h3>SafeLink for Organization</h3><p>구성원과 담당자 사이의 비음성 안전 소통을 지원하는 기관용 솔루션</p><ul class="business-list"><li>기관 구성원 및 담당자 관리</li><li>긴급 요청 수신 및 상태 확인</li><li>기관별 안내·대응 프로세스 구성</li><li>도입 상담 및 맞춤형 운영 협의</li></ul><small style="color:#98a2b3">※ 제공 범위와 연동 기능은 협의 및 검증을 거쳐 확정됩니다.</small></div>
+ </div>
+</section>
+<section class="section" id="support">
+ <div class="container">
+  <div class="section-head center"><div class="kicker">HELP & SUPPORT</div><h2>무엇을 도와드릴까요?</h2><p>서비스 이용, 기기, 계정, 기관 도입에 관한 자주 묻는 질문을 확인하세요.</p></div>
+  <div class="faq">
+   <details><summary>SafeLink를 사용하면 112·119에 자동으로 신고되나요?</summary><p>현재 소개된 서비스 콘셉트는 지정 연락처 알림과 비음성 정보 전달을 중심으로 합니다. 112·119 자동 신고나 출동을 보장하지 않으며, 실제 공공 긴급기관 연동은 별도 협의와 검증이 필요한 영역입니다.</p></details>
+   <details><summary>SOS 요청을 보내면 어떤 정보가 전달되나요?</summary><p>사용자가 사전에 등록하고 공유에 동의한 위치·연락처·필요 정보와, 요청 과정에서 선택하거나 입력한 상황 정보가 전달되는 방식으로 설계하고 있습니다.</p></details>
+   <details><summary>음성 통화가 어려운 사람만 사용할 수 있나요?</summary><p>아닙니다. 청각·언어장애인뿐 아니라 소리를 내기 어려운 상황에 있는 사람, 가족과 기관 등 다양한 사용 환경을 고려합니다.</p></details>
+   <details><summary>기관에서도 도입할 수 있나요?</summary><p>복지시설·학교·기업 등 기관용 도입 상담을 지원하는 것을 목표로 합니다. 아래 문의 양식에서 '기관 도입'을 선택해 주세요.</p></details>
+   <details><summary>현재 결제와 회원가입이 가능한가요?</summary><p>이 웹페이지는 브랜드·서비스 소개를 위한 인터랙티브 시제품입니다. 로그인, 회원가입, 장바구니는 화면 체험용이며 실제 계정 생성이나 결제는 처리하지 않습니다.</p></details>
+  </div>
+ </div>
+</section>
+<section class="section" id="contact">
+ <div class="container">
+  <div class="section-head"><div class="kicker">CONTACT US</div><h2>SafeLink와 함께하고 싶으신가요?</h2><p>서비스 제휴, 기관 도입, 제품 및 일반 문의를 남겨주세요.</p></div>
+  <div class="contact-grid">
+   <div class="contact-info"><h3>문의 채널</h3><p>아래 정보는 시제품용 예시입니다. 실제 운영 전 공식 연락처와 운영 시간을 등록해 주세요.</p><p><b>일반 문의</b><br>hello@safelink.example</p><p><b>비즈니스 제휴</b><br>partner@safelink.example</p><p><b>고객센터 운영</b><br>평일 09:00–18:00 (예시)</p><p class="form-note">본 페이지는 데모이며 입력 내용은 서버로 전송되거나 저장되지 않습니다.</p></div>
+   <form class="form" id="inquiryForm" novalidate onsubmit="submitInquiry(event)">
+    <label>문의 유형<select id="inquiryType"><option>일반 문의</option><option>서비스 이용 문의</option><option>기관 도입</option><option>제휴 및 협력</option><option>기타</option></select></label>
+    <label>이름<input id="inqName" required autocomplete="name" aria-describedby="err-inqName" placeholder="이름을 입력해 주세요"><span class="field-error" id="err-inqName" role="alert"></span></label>
+    <label>이메일<input id="inqEmail" type="email" required autocomplete="email" aria-describedby="err-inqEmail" placeholder="답변받을 이메일"><span class="field-error" id="err-inqEmail" role="alert"></span></label>
+    <label>문의 내용<textarea id="inqMsg" required aria-describedby="err-inqMsg" placeholder="문의하실 내용을 입력해 주세요."></textarea><span class="field-error" id="err-inqMsg" role="alert"></span></label>
+    <div><label style="display:flex;gap:9px;align-items:flex-start;font-weight:500"><input id="inqAgree" type="checkbox" required aria-describedby="err-inqAgree" style="width:auto;margin:2px 0"> 문의 응대를 위한 정보 수집에 동의합니다. (데모 화면)</label><span class="field-error" id="err-inqAgree" role="alert"></span></div>
+    <button class="btn btn-primary" type="submit">문의 보내기</button>
+   </form>
+  </div>
+ </div>
+</section>
+<section class="cta"><h2>당신의 신호가 닿을 수 있도록.</h2><p>목소리가 아닌 다른 방식으로도, 도움은 분명히 전달될 수 있습니다.</p><a href="#service" class="btn btn-light">SafeLink 더 알아보기</a></section>
+</main>
+<footer><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><a class="brand" href="#home" style="color:white"><span style="font-size:24px">⬟</span> SafeLink</a><p>말하지 않아도, 안전하게.<br>Communication without voice.</p></div><div class="footer-links"><div><b>회사</b><a href="#vision">회사 비전</a><a href="#history">회사 이력</a><a href="#business">비즈니스</a></div><div><b>서비스</b><a href="#service">서비스 소개</a><a href="#products">제품 소개</a><a href="#demo">체험하기</a><a href="#contact">문의하기</a></div><div><b>고객지원</b><a href="#support">고객센터</a><a href="#contact">1:1 문의</a><a href="#home" onclick="event.preventDefault();openModal('login')">로그인</a></div></div></div><div class="copyright"><span>© 2026 SafeLink. All rights reserved. (브랜드 시제품)</span><span class="footer-legal"><a href="#" data-pending="이용약관">이용약관</a>　 <a href="#" data-pending="개인정보 처리방침">개인정보 처리방침</a>　 <a href="#" data-pending="접근성 안내">접근성</a></span></div></div></footer>
+
+<div class="modal-backdrop" id="authModal" aria-hidden="true" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" onclick="closeModal()" aria-label="닫기">×</button><h2 id="modalTitle">SafeLink 시작하기</h2><p>안전한 연결을 위한 계정 화면 미리보기입니다.</p><div class="modal-tabs"><button id="loginTab" class="active" onclick="setAuth('login')">로그인</button><button id="signupTab" onclick="setAuth('signup')">회원가입</button></div><form class="form" onsubmit="authSubmit(event)"><label>이메일<input type="email" required placeholder="name@example.com"></label><label>비밀번호<input type="password" required minlength="6" placeholder="비밀번호 (6자 이상)"></label><label id="nameField" style="display:none">이름<input placeholder="이름"></label><button class="btn btn-primary" id="authSubmit" type="submit">로그인</button></form><p class="form-note">데모 기능입니다. 실제 계정 인증·저장은 수행되지 않습니다.</p></div></div>
+<div class="modal-backdrop" id="drawerBackdrop" style="z-index:105" aria-hidden="true" onclick="toggleCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true"><div class="drawer-head"><h2 id="cartTitle">장바구니</h2><button onclick="toggleCart()" aria-label="장바구니 닫기">×</button></div><div class="cart-list" id="cartList"></div><div class="cart-bottom"><p class="cart-note">※ 시제품 단계로 실제 주문·결제·배송은 제공되지 않으며 금액은 예시입니다.</p><div id="cartSummary" aria-live="polite" aria-atomic="true"><p><span>총 수량</span><span id="cartTotalQty">0개</span></p><p><span>총 예상 금액</span><span id="cartTotal">₩ 0</span></p></div><button class="btn btn-primary" id="checkoutBtn" style="width:100%" onclick="checkoutDemo()" disabled>구매 절차 체험하기</button></div></aside>
+<div class="modal-backdrop" id="productModal" aria-hidden="true"><div class="modal modal-product" role="dialog" aria-modal="true" aria-labelledby="pmTitle"><button class="modal-close" onclick="closeModal()" aria-label="닫기">×</button><div id="pmBody"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+let lang='ko',authMode='login',demoStep=0;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function toggleLang(){lang=lang==='ko'?'en':'ko';document.documentElement.lang=lang;document.querySelectorAll('[data-ko]').forEach(el=>{el.innerHTML=el.dataset[lang]});renderProducts();document.getElementById('langBtn').textContent=lang==='ko'?'KR / EN':'EN / KR';toast(lang==='ko'?'한국어로 전환했습니다.':'Language switched to English.')}
+const $=id=>document.getElementById(id);
+function setMobile(open){$('mobileNav').classList.toggle('open',open);$('menuToggle').setAttribute('aria-expanded',String(open));$('menuToggle').textContent=open?'✕':'☰'}
+function toggleMobile(){setMobile(!$('mobileNav').classList.contains('open'))}
+/* 오버레이(모달/서랍) 공통: 포커스 이동·트랩·Esc·복귀 */
+const FOCUSABLE='a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
+let activeLayer=null,lastFocus=null;
+function openLayer(el,focusSel){if(activeLayer)closeLayer();lastFocus=document.activeElement;activeLayer=el;const drawer=el.id==='cartDrawer';el.classList.add(drawer?'open':'show');if(drawer)$('drawerBackdrop').classList.add('show');el.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';const f=(focusSel&&el.querySelector(focusSel))||el.querySelector(FOCUSABLE);if(f)f.focus()}
+function closeLayer(){if(!activeLayer)return;const el=activeLayer;activeLayer=null;el.classList.remove('show','open');el.setAttribute('aria-hidden','true');$('drawerBackdrop').classList.remove('show');document.body.style.overflow='';const back=lastFocus;lastFocus=null;if(back&&document.contains(back)&&back.getClientRects().length)back.focus();else $('menuToggle').focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(activeLayer)closeLayer();else if($('mobileNav').classList.contains('open')){setMobile(false);$('menuToggle').focus()}return}
+ if(e.key==='Tab'&&activeLayer){const f=[...activeLayer.querySelectorAll(FOCUSABLE)].filter(x=>x.getClientRects().length);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}else if(!activeLayer.contains(document.activeElement)){e.preventDefault();first.focus()}}});
+function openModal(mode){setAuth(mode||'login');openLayer($('authModal'),'input')}
+function closeModal(){closeLayer()}
+function setAuth(mode){authMode=mode;$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('loginTab').setAttribute('aria-pressed',String(mode==='login'));$('signupTab').setAttribute('aria-pressed',String(mode==='signup'));$('modalTitle').textContent=mode==='login'?'다시 만나서 반가워요':'SafeLink 회원가입';$('authSubmit').textContent=mode==='login'?'로그인':'가입하기';$('nameField').style.display=mode==='signup'?'block':'none'}
+function authSubmit(e){e.preventDefault();const f=e.target;toast(authMode==='login'?'로그인 화면 체험이 완료되었습니다. 실제 인증은 되지 않습니다.':'회원가입 화면 체험이 완료되었습니다. 계정은 생성되지 않습니다.');f.reset();closeModal()}
+function toggleCart(){if(activeLayer&&activeLayer.id==='cartDrawer')closeLayer();else openLayer($('cartDrawer'),'.drawer-head button')}
+/* ===== 제품 데이터 (기획 단계, 사양 미확정) ===== */
+const SVG_COMM='<svg role="img" aria-label="SafeLink Communicator 제품 콘셉트 일러스트: 중앙에 빨간 SOS 버튼이 있는 휴대용 기기" viewBox="0 0 120 160"><rect x="20" y="8" width="80" height="144" rx="18" fill="#fff" stroke="#c9d6ea" stroke-width="3"/><rect x="28" y="18" width="64" height="124" rx="12" fill="#eef3fb"/><rect x="46" y="26" width="28" height="4" rx="2" fill="#b5c1d1"/><circle cx="60" cy="80" r="24" fill="#ef3947"/><text x="60" y="87" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">SOS</text><circle cx="60" cy="124" r="3" fill="#22a06b"/></svg>';
+const SVG_WEAR='<svg role="img" aria-label="SafeLink Wearable 제품 콘셉트 일러스트: 밴드가 달린 손목 착용형 기기와 빨간 SOS 버튼" viewBox="0 0 120 160"><rect x="44" y="4" width="32" height="44" rx="8" fill="#9fb4d2"/><rect x="44" y="112" width="32" height="44" rx="8" fill="#9fb4d2"/><rect x="26" y="40" width="68" height="80" rx="22" fill="#fff" stroke="#c9d6ea" stroke-width="3"/><circle cx="60" cy="80" r="19" fill="#ef3947"/><text x="60" y="85" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">SOS</text></svg>';
+const MAX_QTY=10,CART_KEY='safelink_cart_v1';
+const NOTICE='※ 본 제품은 기획·시제품 단계의 콘셉트이며 세부 사양과 가격은 확정되지 않았습니다. 실제 판매·결제·배송은 제공되지 않습니다.';
+const PRODUCTS=[
+{id:'communicator',name:'SafeLink Communicator',price:89000,svg:SVG_COMM,status:{ko:'출시 준비 중',en:'Coming soon'},tagline:{ko:'개인용 비음성 긴급 커뮤니케이션 디바이스 콘셉트',en:'Personal non-voice emergency communication device concept'},points:{ko:['원터치 SOS 요청','상황 선택형 양방향 소통','지정 연락처 알림'],en:['One-touch SOS request','Two-way, choice-based messaging','Alerts to designated contacts']},
+ overview:'소리를 내기 어려운 상황에서 버튼 조작과 선택형 응답으로 도움을 요청하고 필요한 정보를 주고받도록 구상한 개인용 기기 콘셉트입니다.',
+ features:['원터치 SOS 요청','사전에 지정한 보호자·연락처 알림','상황 선택형 응답과 문자 기반 양방향 소통','사용자가 동의해 등록한 위치·사전정보 공유'],
+ uses:['일시적으로 말을 할 수 없는 위급 상황','청각·언어장애인의 일상 외출','독거 가정의 상시 비치','복지시설·학교 등 기관 도입 검토'],
+ traits:['큰 SOS 버튼 중심의 단순한 조작 흐름 (기획)','연결 상태를 알려주는 화면 표시 (기획)','세부 사양·인증·통신 방식은 확정 전'],statusNote:'출시 준비 중 · 사양 미확정'},
+{id:'wearable',name:'SafeLink Wearable',price:129000,svg:SVG_WEAR,status:{ko:'기획 단계',en:'In planning'},tagline:{ko:'웨어러블 형태로 SOS 기능에 접근하는 제품 콘셉트',en:'Wearable concept for quick access to SOS'},points:{ko:['착용 상태에서 빠른 SOS 접근','Communicator·보호자 연결 연동(기획)','지정 연락처 알림'],en:['Quick SOS access while worn','Planned link with Communicator and guardians','Alerts to designated contacts']},
+ overview:'손목 등에 착용해 필요한 순간 더 빠르게 SOS에 접근할 수 있도록 구상한 웨어러블 제품 콘셉트입니다.',
+ features:['착용한 채로 빠르게 SOS 요청','Communicator 및 보호자 연결과의 연동 (기획)','지정 연락처 알림'],
+ uses:['기기를 꺼내기 어려운 상황','이동·야외 활동 중','고령 가족의 안전을 걱정하는 보호자'],
+ traits:['휴대성을 고려한 착용형 콘셉트','센서·배터리·방수 등 세부 사양은 미정'],statusNote:'기획 단계 · 사양 미확정'}];
+const UI={detail:{ko:'자세히 보기',en:'View details'},add:{ko:'장바구니 담기',en:'Add to cart'},ex:{ko:'예시 가격',en:'sample price'}};
+const fmt=n=>'₩ '+n.toLocaleString('ko-KR'),tr=o=>o[lang]||o.ko,findProduct=id=>PRODUCTS.find(p=>p.id===id);
+function renderProducts(){const g=$('productGrid');if(!g)return;g.innerHTML=PRODUCTS.map(p=>`<article class="feature product-card" aria-labelledby="pn-${p.id}"><div class="p-visual">${p.svg}</div><span class="p-status">${tr(p.status)}</span><h3 id="pn-${p.id}">${p.name}</h3><p>${tr(p.tagline)}</p><ul class="p-points">${tr(p.points).map(x=>`<li>${x}</li>`).join('')}</ul><div class="p-price">${fmt(p.price)}<small>(${tr(UI.ex)})</small></div><div class="p-actions"><button class="btn btn-line" data-detail="${p.id}" aria-label="${p.name} ${tr(UI.detail)}">${tr(UI.detail)}</button><button class="btn btn-primary" data-add="${p.id}" aria-label="${p.name} ${tr(UI.add)}">${tr(UI.add)}</button></div></article>`).join('')}
+function openProduct(id){const p=findProduct(id);if(!p)return;const li=a=>a.map(x=>`<li>${x}</li>`).join('');$('pmBody').innerHTML=`<div class="p-visual">${p.svg}</div><span class="p-status">${p.statusNote}</span><h2 id="pmTitle">${p.name}</h2><p>${p.overview}</p><h3>핵심 기능</h3><ul>${li(p.features)}</ul><h3>활용 상황</h3><ul>${li(p.uses)}</ul><h3>제품 특징</h3><ul>${li(p.traits)}</ul><h3>출시 상태</h3><p style="margin:0;font-size:14px">${p.statusNote}</p><div class="p-price">${fmt(p.price)}<small>(예시 가격)</small></div><p class="form-note">${NOTICE}</p><button class="btn btn-primary" data-add="${p.id}">장바구니 담기</button>`;openLayer($('productModal'),'.modal-close')}
+/* ===== 장바구니 (localStorage, id+수량만 저장) ===== */
+function loadCart(){try{const d=JSON.parse(localStorage.getItem(CART_KEY)||'[]');if(!Array.isArray(d))return[];return d.filter(i=>i&&findProduct(i.id)&&Number.isInteger(i.qty)&&i.qty>0).map(i=>({id:i.id,qty:Math.min(i.qty,MAX_QTY)}))}catch(err){return[]}}
+function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cartItems))}catch(err){}}
+let cartItems=loadCart();
+const cartQty=()=>cartItems.reduce((n,i)=>n+i.qty,0);
+function addToCart(id){const p=findProduct(id);if(!p)return;const it=cartItems.find(i=>i.id===id);if(it){if(it.qty>=MAX_QTY){toast('최대 '+MAX_QTY+'개까지 담을 수 있습니다.');return}it.qty++}else cartItems.push({id,qty:1});saveCart();renderCart();toast(p.name+'을(를) 장바구니에 담았습니다. (총 '+cartQty()+'개)')}
+function changeQty(id,d){const it=cartItems.find(i=>i.id===id);if(!it)return;const q=it.qty+d;if(q<1||q>MAX_QTY)return;it.qty=q;saveCart();renderCart()}
+function removeFromCart(id){const p=findProduct(id);cartItems=cartItems.filter(i=>i.id!==id);saveCart();renderCart();toast((p?p.name:'상품')+'을(를) 삭제했습니다.')}
+function renderCart(){const qty=cartQty(),total=cartItems.reduce((n,i)=>n+findProduct(i.id).price*i.qty,0),b=$('cartCount');b.textContent=qty;b.hidden=!qty;$('cartBtn').setAttribute('aria-label','장바구니 ('+qty+'개)');$('cartTotalQty').textContent=qty+'개';$('cartTotal').textContent=fmt(total);$('checkoutBtn').disabled=!qty;
+ $('cartList').innerHTML=cartItems.length?cartItems.map(i=>{const p=findProduct(i.id);return `<div class="cart-item"><div class="cart-thumb" aria-hidden="true">◉</div><div class="ci-body"><b>${p.name}</b><small>${tr(p.status)} · ${fmt(p.price)} (예시 가격)</small><div class="qty" role="group" aria-label="${p.name} 수량"><button data-qty="${p.id}" data-d="-1" aria-label="${p.name} 수량 줄이기" ${i.qty<=1?'disabled':''}>−</button><span aria-live="polite">${i.qty}</span><button data-qty="${p.id}" data-d="1" aria-label="${p.name} 수량 늘리기" ${i.qty>=MAX_QTY?'disabled':''}>＋</button></div><button class="ci-remove" data-remove="${p.id}" aria-label="${p.name} 삭제">삭제</button></div><div class="ci-line">${fmt(p.price*i.qty)}</div></div>`}).join(''):'<div class="cart-empty"><div aria-hidden="true" style="font-size:34px">🛒</div><b>장바구니가 비어 있습니다</b>관심 있는 제품 콘셉트를 담아 예상 금액을 확인해 보세요.<br><a class="btn btn-primary" style="margin-top:18px" href="#products" data-close-cart>제품 보러가기</a></div>'}
+function checkoutDemo(){if(!cartItems.length)return;toast('현재는 시제품 단계로 실제 결제가 제공되지 않습니다.')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-add],[data-detail],[data-qty],[data-remove],[data-close-cart],[data-pending]');if(!t)return;
+ if(t.dataset.add)addToCart(t.dataset.add);
+ else if(t.dataset.detail)openProduct(t.dataset.detail);
+ else if(t.dataset.qty){const id=t.dataset.qty,d=t.dataset.d;changeQty(id,Number(d));const q=s=>document.querySelector('[data-qty="'+id+'"][data-d="'+s+'"]:not(:disabled)');const f=q(d)||q(d==='1'?'-1':'1');if(f)f.focus()}
+ else if(t.dataset.remove){removeFromCart(t.dataset.remove);const f=document.querySelector('#cartList [data-remove],#cartList [data-close-cart]');if(f)f.focus()}
+ else if(t.hasAttribute('data-close-cart'))closeLayer();
+ else if(t.dataset.pending){e.preventDefault();toast(t.dataset.pending+' 페이지는 준비 중입니다.')}});
+$('productModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeLayer()});
+window.addEventListener('storage',e=>{if(e.key===CART_KEY){cartItems=loadCart();renderCart()}});
+function initScrollSpy(){if(!('IntersectionObserver' in window))return;const links=[...document.querySelectorAll('.navlinks a')],map=new Map();links.forEach(a=>{const sec=document.querySelector(a.getAttribute('href'));if(sec)map.set(sec,a)});const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;links.forEach(a=>{a.classList.remove('active');a.removeAttribute('aria-current')});const a=map.get(en.target);a.classList.add('active');a.setAttribute('aria-current','location')}),{rootMargin:'-40% 0px -55% 0px'});map.forEach((a,sec)=>io.observe(sec))}
+function submitInquiry(e){e.preventDefault();const f=e.target;let first=null;const rules=[['inqName',x=>x.value.trim()?'':'이름을 입력해 주세요.'],['inqEmail',x=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.value.trim())?'':'올바른 이메일 주소를 입력해 주세요. (예: name@example.com)'],['inqMsg',x=>x.value.trim()?'':'문의 내용을 입력해 주세요.'],['inqAgree',x=>x.checked?'':'정보 수집 동의에 체크해 주세요.']];
+ rules.forEach(([id,fn])=>{const el=$(id),msg=fn(el);$('err-'+id).textContent=msg;el.setAttribute('aria-invalid',msg?'true':'false');if(msg&&!first)first=el});
+ if(first){first.focus();return}toast('문의 양식 체험이 완료되었습니다. 실제 전송은 되지 않았습니다.');f.reset()}
+function demoSOS(){setSimMode('quick');const stage=document.getElementById('demoStatus'),log=document.getElementById('demoLog');demoStep=1;stage.innerHTML='<div style="text-align:center;padding:10px"><div style="font-size:38px;color:#ef3947">✓</div><b>가상 SOS 요청이 생성되었습니다</b><p style="font-size:12px;color:#667085">데모 시뮬레이션 · 외부 전송 없음</p><div class="demo-choices"><button class="chip" onclick="chooseSituation(this,\'의료 지원이 필요해요\')">의료 지원</button><button class="chip" onclick="chooseSituation(this,\'위험한 상황이에요\')">위험 상황</button><button class="chip" onclick="chooseSituation(this,\'도움이 필요해요\')">기타 도움</button></div></div>';log.innerHTML='<b>STEP 1 · 요청 생성</b><br>가상의 요청이 준비되었습니다. 현재 상황을 선택해 주세요.'}
+function chooseSituation(el,msg){document.querySelectorAll('#demoStage .chip').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});el.classList.add('selected');el.setAttribute('aria-pressed','true');document.getElementById('demoLog').innerHTML='<b>STEP 2 · 상황 전달</b><br>'+msg+'<br><br><b>STEP 3 · 응답 체험</b><br>담당자: “현재 안전한 장소에 계신가요?”<div class="demo-choices"><button class="chip" onclick="answerDemo(\'네, 안전해요\')">네, 안전해요</button><button class="chip" onclick="answerDemo(\'아니요, 도움이 필요해요\')">아니요, 도움이 필요해요</button></div>'}
+function answerDemo(answer){document.getElementById('demoLog').innerHTML='<b>STEP 4 · 응답 전달 완료</b><br>나의 응답: '+answer+'<br><br>시뮬레이션이 완료되었습니다. 실제 신고나 출동은 발생하지 않았습니다.';toast('양방향 소통 체험을 완료했습니다.')}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{setMobile(false)}));
+renderProducts();renderCart();initScrollSpy();
+/* ===== 시나리오 모드: 데이터 기반 분기형 시뮬레이션 (가상 · 실제 신고 없음) ===== */
+/* 노드: t=상황 설명, m=진입 시 메시지(S:시스템 R:응답자 G:보호자), c=[[선택지,다음노드,안전도±,명확도±]], e=엔딩(good|ok|bad) */
+const SCENARIOS=[
+{id:'chest',ico:'🫀',name:'새벽의 가슴 통증',who:'독거노인 · 자택',diff:'★☆☆',start:'a',nodes:{
+ a:{t:'새벽 3시. 가슴이 조이듯 아프고 식은땀이 납니다. 말을 하려 해도 숨이 차 소리가 나오지 않습니다. 머리맡에 SafeLink가 놓여 있습니다.',c:[['SOS 버튼을 누른다','b',15,10],['조금만 참고 누워 본다','x1',-25,-10],['휴대폰으로 가족에게 긴 메시지를 쓴다','c',-5,-10]]},
+ c:{t:'손이 떨려 글자가 계속 틀립니다. 메시지는 아직 전송되지 않았습니다.',m:'S:입력이 길어져 전송이 지연되고 있습니다.',c:[['포기하고 SOS 버튼을 누른다','b',10,5],['계속 입력한다','x1',-20,-5]]},
+ b:{t:'보호자가 바로 응답했습니다. 어떻게 답할까요?',m:['S:도움 요청이 지정 보호자에게 전송되었습니다.','G:엄마, 지금 어디가 불편해요? 말 안 해도 돼요. 버튼으로 답해 줘요.'],c:[['“가슴 통증 · 숨이 참” 선택형 응답을 보낸다','d',15,25],['“괜찮아요”라고 보낸다','x2',-20,-25],['위치 공유만 보내고 답을 멈춘다','d2',5,0]]},
+ d2:{t:'정보가 부족해 보호자가 불안해합니다.',m:'G:위치는 받았어요. 어디가 아픈지도 알려줘요!',c:[['증상을 선택형으로 보낸다','d',5,20],['계속 기다린다','x2',-15,-15]]},
+ d:{t:'보호자가 119에 연락했습니다. 구급대가 오기 전, 무엇을 할까요?',m:'G:알겠어요. 119에 연락하고 바로 갈게요. 문 열 수 있으면 열어 둬요.',c:[['현관문을 열어 두고 앉은 채로 기다린다','e1',15,10],['문은 잠긴 채 누워서 기다린다','e2',0,0],['다시 잠을 청한다','x1',-30,0]]},
+ e1:{e:'good',title:'구급대 도착, 안전한 이송',t:'열린 현관 덕분에 구급대가 지체 없이 들어옵니다. 보호자가 보낸 증상·위치 정보로 병원에서 바로 검사가 시작됩니다.',learn:'증상 · 위치 · 출입 방법을 함께 전달하면 도착 후 시간이 줄어듭니다. 가슴 통증이 지속되면 지체하지 말고 119 도움을 요청해야 합니다.'},
+ e2:{e:'ok',title:'도착은 했지만 지체된 시간',t:'구급대는 왔지만 현관이 잠겨 있어 진입에 시간이 걸렸습니다. 다행히 결과는 무사했지만 아슬아슬했습니다.',learn:'도움을 요청한 뒤에는 도움이 들어올 길(문 열기, 위치 안내)도 함께 준비하세요.'},
+ x1:{e:'bad',title:'너무 늦어진 요청',t:'참고 기다리는 사이 상태가 나빠졌고 도움 요청이 한참 늦어졌습니다. (가상 결과)',learn:'증상이 심할수록 “조금만 더 참기”는 위험합니다. 가장 빠른 신호부터 보내세요.'},
+ x2:{e:'bad',title:'전달되지 않은 위급함',t:'“괜찮아요”라는 응답에 보호자는 안심하고 말았습니다. 정확한 상태가 전달되지 않았습니다. (가상 결과)',learn:'선택형 응답은 빠르고 정확해야 합니다. 상황을 축소하지 마세요.'}}},
+{id:'night',ico:'🌙',name:'귀갓길, 따라오는 사람',who:'청각장애인 · 야간 골목',diff:'★★☆',start:'a',nodes:{
+ a:{t:'밤 11시, 골목길. 가게 유리에 비친 모습으로 같은 사람이 계속 따라오는 것이 보입니다. 소리는 들을 수 없지만 분명히 불안합니다.',c:[['밝은 편의점 쪽으로 방향을 바꾼다','b',15,0],['SOS를 바로 누른다','c',10,10],['빠르게 걸어 집까지 간다','x1',-20,0]]},
+ b:{t:'편의점 앞입니다. 그 사람이 멈칫하더니 멀리서 지켜봅니다.',c:[['직원에게 메모 화면(“따라오는 사람이 있어요. 도와주세요”)을 보여준다','d',15,20],['안으로 들어가 말없이 서 있는다','b2',0,-10],['그냥 지나친다','x1',-25,0]]},
+ b2:{t:'직원이 서성이는 손님을 의아하게 바라볼 뿐, 상황은 전달되지 않았습니다.',c:[['메모 화면을 보여준다','d',10,15],['밖으로 나간다','x1',-20,-5]]},
+ c:{t:'SOS 알림이 전송되었습니다. 이제 상황 정보를 보낼 차례입니다.',m:'S:도움 요청이 전송되었습니다. 상황 정보를 보내 주세요.',c:[['“위험 상황 · 따라오는 사람” 선택 + 위치 공유 유지','c2',15,25],['“기타 도움”만 선택한다','c2b',5,5]]},
+ c2b:{t:'정보가 부족합니다.',m:'G:무슨 일이에요? 좀 더 알려줘요.',c:[['상황을 선택형으로 다시 보낸다','c2',5,20],['답하지 않는다','x2',-15,-15]]},
+ c2:{t:'보호자가 이동 방향을 안내합니다.',m:'G:위치 확인했어요. 가까운 밝은 곳으로 이동해요. 112에는 내가 연락할게요.',c:[['밝은 편의점으로 이동해 직원에게 화면을 보여준다','d',15,10],['골목에서 그대로 기다린다','x3',-20,-5]]},
+ d:{t:'직원이 상황을 이해하고 안쪽에서 기다리게 해 줍니다. 보호자와 경찰이 연락 중입니다.',m:'R:편의점 직원: 상황 알겠어요. 안쪽에서 기다리세요. 경찰에 연락했어요.',c:[['경찰이 도착할 때까지 안쪽에 머문다','e1',15,10],['괜찮을 것 같아 혼자 나선다','x3',-20,0]]},
+ e1:{e:'good',title:'안전한 귀가',t:'경찰과 보호자가 도착할 때까지 안전한 곳에 머물렀고, 무사히 귀가했습니다.',learn:'밝고 사람이 있는 곳으로 이동하며 위치를 공유하는 것이 좋은 첫걸음입니다. 말하지 않아도 화면과 메모로 상황을 전달할 수 있습니다.'},
+ x1:{e:'ok',title:'불안한 귀가',t:'집에는 도착했지만 도움을 요청하지 못한 채 불안한 밤을 보냈습니다.',learn:'위험이 의심되면 혼자 집까지 가기보다 도움이 있는 곳으로 먼저 이동하는 편이 안전합니다.'},
+ x2:{e:'bad',title:'전해지지 않은 위험',t:'정보가 충분히 전달되지 않아 보호자가 정확한 위치와 상황을 파악하지 못했습니다. (가상 결과)',learn:'위치 공유와 상황 선택을 함께 보내야 도움이 빨라집니다.'},
+ x3:{e:'bad',title:'혼자 남은 골목',t:'도움이 연결되기 전에 혼자 머물거나 나서면서 다시 불안한 상황에 놓였습니다. (가상 결과)',learn:'도움이 연결되기 전에는 밝고 사람이 있는 안전한 곳에 머무르세요.'}}},
+{id:'fire',ico:'🔥',name:'들리지 않는 화재 경보',who:'청각장애인 · 아파트 야간',diff:'★★☆',start:'a',nodes:{
+ a:{t:'새벽, 깜박이는 불빛에 눈이 떠집니다. 경보음은 들리지 않지만 문틈으로 연기가 스며옵니다.',c:[['문을 바로 열어 확인한다','x1',-30,0],['SOS를 누르고 문손잡이의 열기를 먼저 확인한다','b',15,10],['창문을 열고 이웃에게 손짓만 한다','x2',-10,5]]},
+ b:{t:'문은 뜨겁지 않지만 복도에 연기가 보입니다. 관리 담당자가 상황을 묻고 있습니다.',m:['S:도움 요청과 등록된 위치가 전송되었습니다.','R:관리 담당자: 화재 신고를 확인 중입니다. 집 안에 계신가요? 연기가 보이나요?'],c:[['“집 안 · 연기 있음”을 선택한다','c',15,25],['“잘 모르겠어요”를 선택한다','c2',0,-10]]},
+ c2:{t:'정보가 부족해 안내가 늦어집니다.',m:'R:집 안인지, 연기가 있는지 선택해 주세요.',c:[['“집 안 · 연기 있음”을 선택한다','c',5,20],['응답하지 않는다','x2',-15,-15]]},
+ c:{t:'구조 안내가 도착했습니다. 지시를 따르시겠습니까?',m:'R:119에 연락했습니다. 문틈을 막고 창가에서 기다려 주세요. 구조대가 위치를 확인 중입니다.',c:[['문틈을 막고 창가에서 밝은 천을 흔든다','e1',20,10],['짐을 챙기느라 시간을 쓴다','x3',-20,0],['문을 열고 복도로 나간다','x1',-30,0]]},
+ e1:{e:'good',title:'창가의 신호',t:'창가에서 흔든 밝은 천을 보고 구조대가 위치를 바로 확인했습니다. 안전하게 대피했습니다.',learn:'화재 시에는 말 대신 위치 공유 · 선택형 응답 · 시각 신호가 큰 도움이 됩니다. 실제 상황에서는 대피 안내와 소방 지침을 따르세요.'},
+ x1:{e:'bad',title:'연기 가득한 복도',t:'확인 없이 문을 열고 나갔다가 연기 속에서 방향을 잃었습니다. (가상 결과)',learn:'문 너머 상황을 확인하지 않고 여는 것은 위험합니다.'},
+ x2:{e:'bad',title:'늦게 닿은 도움',t:'정확한 위치와 상황이 전달되지 않아 도움이 도착하기까지 시간이 오래 걸렸습니다. (가상 결과)',learn:'위치와 상태를 함께 전달해야 구조가 빨라집니다.'},
+ x3:{e:'bad',title:'짐보다 먼저였어야 할 것',t:'물건을 챙기는 사이 연기가 방 안으로 번졌습니다. (가상 결과)',learn:'짐보다 안전 확보가 먼저입니다.'}}},
+{id:'lift',ico:'🛗',name:'멈춰 버린 엘리베이터',who:'일시적 발화 곤란 · 상가',diff:'★☆☆',start:'a',nodes:{
+ a:{t:'엘리베이터가 층 사이에서 멈췄습니다. 비상 인터폰은 연결되지만, 목이 완전히 쉬어 소리가 나오지 않습니다. 반대편에서 “여보세요?” 하는 목소리가 들립니다.',c:[['인터폰 버튼을 계속 두드린다','b',5,-5],['SafeLink로 SOS를 보낸다','c',10,10],['문을 힘으로 열어 보려 한다','x1',-25,0]]},
+ b:{t:'두드림만으로는 의미가 전달되지 않습니다.',m:'R:(인터폰) 여보세요? 말씀이 없으시네요…',c:[['SafeLink로 SOS를 보낸다','c',10,10],['계속 두드린다','x2',-10,-15]]},
+ c:{t:'어떤 상황인지 알려야 합니다.',m:'S:도움 요청이 전송되었습니다. 상황 유형을 선택해 주세요.',c:[['“갇힘 · 말할 수 없음”을 선택한다','d',15,25],['“기타 도움”만 선택한다','d2',5,5]]},
+ d2:{t:'정보가 조금 부족합니다.',m:'R:관리실입니다. 인터폰에 소리가 없어 확인이 필요해요. 자세히 알려주세요.',c:[['상황 유형을 다시 보낸다','d',5,20],['더 응답하지 않는다','x2',-10,-15]]},
+ d:{t:'관리실이 선택형 질문을 보냅니다.',m:'R:관리실입니다. 말씀을 못 하는 상황으로 확인했어요. 기사님이 출동 중입니다. 불편한 곳이 있나요?',c:[['“괜찮아요, 기다릴게요”를 선택한다','e1',15,15],['“어지러워요”를 선택한다','e2',10,15]]},
+ e1:{e:'good',title:'기사 도착, 무사 하차',t:'점검 기사가 도착해 안전하게 엘리베이터에서 나왔습니다.',learn:'말하지 않아도 “갇힘 · 말할 수 없음”을 알리면 인터폰 너머 담당자도 상황을 이해합니다.'},
+ e2:{e:'good',title:'필요한 도움까지 함께 전달',t:'어지러움까지 전달되어 담당자가 상태를 확인하며 안내했고, 도착 후 충분히 쉴 수 있었습니다.',learn:'몸 상태를 함께 알리면 필요한 도움이 미리 준비됩니다.'},
+ x1:{e:'bad',title:'무리한 시도',t:'문을 억지로 열려다 위험한 상황이 될 뻔했습니다. (가상 결과)',learn:'엘리베이터 문을 힘으로 여는 것은 위험합니다. 안전하게 기다리며 도움을 요청하세요.'},
+ x2:{e:'ok',title:'늦게 전달된 상황',t:'두드리는 소리만으로는 상황 파악이 늦어졌지만 결국 점검 인력이 도착했습니다.',learn:'소리 대신 의미가 분명한 신호가 필요합니다.'}}}];
+const SIM_KEY='safelink_sim_v1',GRADES={S:1,A:1,B:1,C:1};
+const SIM_EVENTS=[null,null,{t:'📶 통신 상태가 불안정합니다. (명확도 -10)',s:0,c:-10},{t:'🔋 기기 배터리가 15%입니다. (안전도 -5)',s:-5,c:0},{t:'🌙 보호자가 깊이 잠들어 응답이 늦을 수 있습니다. (안전도 -5, 명확도 -5)',s:-5,c:-5},{t:'✅ 연결 상태가 양호합니다. (안전도 +5, 명확도 +5)',s:5,c:5}];
+const clamp=v=>Math.max(0,Math.min(100,v)),endIds=sc=>Object.keys(sc.nodes).filter(k=>sc.nodes[k].e);
+function simLoad(){try{const d=JSON.parse(localStorage.getItem(SIM_KEY)||'{}')||{};const e={},b={};Object.keys(d.e||{}).forEach(k=>{if(d.e[k]===1)e[k]=1});Object.keys(d.b||{}).forEach(k=>{if(GRADES[d.b[k]])b[k]=d.b[k]});return{e,b}}catch(err){return{e:{},b:{}}}}
+function simSave(){try{localStorage.setItem(SIM_KEY,JSON.stringify(simRec))}catch(err){}}
+let simRec=simLoad(),sim=null;
+const simCount=sc=>endIds(sc).filter(k=>simRec.e[sc.id+'.'+k]).length,simGrade=n=>n>=170?'S':n>=140?'A':n>=100?'B':'C';
+function setSimMode(m){const q=m==='quick';$('quickMode').hidden=!q;$('storyMode').hidden=q;$('tabStory').classList.toggle('active',!q);$('tabQuick').classList.toggle('active',q);$('tabStory').setAttribute('aria-pressed',String(!q));$('tabQuick').setAttribute('aria-pressed',String(q))}
+const simMeter=(l,v)=>`<div class="meter${v<35?' low':''}"><span>${l} ${v}</span><div class="bar" aria-hidden="true"><i style="width:${v}%"></i></div></div>`;
+const simBub=x=>`<div class="bub ${x[0]==='M'?'me':x[0]==='S'?'sys':'them'}">${x.slice(2)}</div>`;
+function simEnter(id){sim.node=id;const n=sim.sc.nodes[id];if(n.m)[].concat(n.m).forEach(x=>sim.log.push(x))}
+function simStart(id){const sc=SCENARIOS.find(x=>x.id===id);if(!sc)return;const ev=SIM_EVENTS[Math.floor(Math.random()*SIM_EVENTS.length)];sim={sc,ev,safe:clamp(50+(ev?ev.s:0)),clar:clamp(50+(ev?ev.c:0)),step:1,log:[],res:null};simEnter(sc.start);simRender()}
+function simChoose(i){const n=sim&&sim.sc.nodes[sim.node];if(!n||n.e||!n.c[i])return;const c=n.c[i];sim.log.push('M:'+c[0]);sim.safe=clamp(sim.safe+c[2]);sim.clar=clamp(sim.clar+c[3]);sim.step++;simEnter(c[1]);const nx=sim.sc.nodes[c[1]];if(nx.e){const g=simGrade(sim.safe+sim.clar);sim.res={grade:g};simRec.e[sim.sc.id+'.'+c[1]]=1;const b=simRec.b[sim.sc.id];if(!b||'CBAS'.indexOf(g)>'CBAS'.indexOf(b))simRec.b[sim.sc.id]=g;simSave()}simRender()}
+function simRenderList(focus){sim=null;const total=SCENARIOS.reduce((n,s)=>n+endIds(s).length,0),got=SCENARIOS.reduce((n,s)=>n+simCount(s),0);$('storyMode').innerHTML=`<p class="sim-hint">상황을 고르세요. 선택에 따라 결말이 달라지고, 플레이할 때마다 돌발 상황이 바뀝니다. (숫자 키로도 선택할 수 있어요)</p><div class="sc-grid">${SCENARIOS.map(s=>`<button class="sc-card" data-sc="${s.id}"><span class="sc-ico" aria-hidden="true">${s.ico}</span><b>${s.name}</b><small>${s.who}</small><span class="sc-meta"><span>난이도 ${s.diff}</span><span>엔딩 ${simCount(s)}/${endIds(s).length}${simRec.b[s.id]?' · 최고 '+simRec.b[s.id]:''}</span></span></button>`).join('')}</div><div class="sim-sum"><span>수집한 엔딩 ${got} / ${total}</span><button class="sim-link" data-reset>기록 초기화</button></div>`;if(focus)$('storyMode').querySelector('.sc-card').focus()}
+function simRender(){const n=sim.sc.nodes[sim.node],box=$('storyMode');
+ if(n.e){const g=sim.res.grade,tone={good:'좋은 결말',ok:'아쉬운 결말',bad:'위험한 결말'}[n.e];box.innerHTML=`<div class="end-card"><div class="grade g-${g}" role="img" aria-label="등급 ${g}">${g}</div><div class="end-tone">${tone} · ${sim.sc.name}</div><h4 tabindex="-1">${n.title}</h4><div class="meters">${simMeter('안전도',sim.safe)}${simMeter('전달 명확도',sim.clar)}</div><p>${n.t}</p><div class="learn"><b>💡 배운 점</b><br>${n.learn}</div><p class="form-note" style="text-align:center">엔딩 수집 ${simCount(sim.sc)}/${endIds(sim.sc).length} · 가상 시뮬레이션입니다. 실제 위급 시에는 112·119 등 공식 긴급 채널을 이용하세요.</p><div class="end-actions"><button class="btn btn-primary" data-sc="${sim.sc.id}">다시 도전</button><button class="btn btn-line" data-exit>다른 상황 선택</button></div></div>`;box.querySelector('h4').focus();return}
+ box.innerHTML=`<div class="sim-head"><div><b>${sim.sc.ico} ${sim.sc.name}</b><small>STEP ${sim.step} · ${sim.sc.who}</small></div><button class="btn btn-line" style="padding:8px 14px" data-exit>그만하기</button></div><div class="meters">${simMeter('안전도',sim.safe)}${simMeter('전달 명확도',sim.clar)}</div>${sim.ev&&sim.step===1?`<div class="sim-ev">${sim.ev.t}</div>`:''}<div class="sim-scene" aria-live="polite">${n.t}</div><div class="sim-log">${sim.log.slice(-6).map(simBub).join('')}</div><div class="sim-choices" role="group" aria-label="선택지">${n.c.map((c,i)=>`<button class="sim-choice" data-ch="${i}"><kbd>${i+1}</kbd><span>${c[0]}</span></button>`).join('')}</div>`;box.querySelector('.sim-choice').focus()}
+$('storyMode').addEventListener('click',e=>{const t=e.target.closest('[data-sc],[data-ch],[data-exit],[data-reset]');if(!t)return;
+ if(t.dataset.sc)simStart(t.dataset.sc);else if(t.dataset.ch!==undefined)simChoose(Number(t.dataset.ch));else if(t.hasAttribute('data-exit'))simRenderList(true);
+ else if(t.hasAttribute('data-reset')&&confirm('수집한 엔딩 기록을 초기화할까요?')){simRec={e:{},b:{}};simSave();simRenderList(true)}});
+$('storyMode').addEventListener('keydown',e=>{if(!sim||e.ctrlKey||e.metaKey||e.altKey||!/^[1-9]$/.test(e.key))return;const b=$('storyMode').querySelectorAll('.sim-choice')[Number(e.key)-1];if(b){e.preventDefault();b.click()}});
+simRenderList(false);
+</script>
+<script>
+/* ===== SOS 과열 폭발: 경량 물리엔진 (강체 파편·중력·항력·바닥/벽 충돌·마찰·3D 회전) ===== */
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)'),G=2400,PAD=4,BTN='.sos-button,.demo-sos',SEL=BTN+',.p-visual svg';
+const R=(a,b)=>a+Math.random()*(b-a),c01=v=>Math.max(0,Math.min(1,v)),spring=(s,tg,k,c,dt)=>{s.v+=(-k*(s.x-tg)-c*s.v)*dt;s.x+=s.v*dt};
+let cv,cx,dpr=1,W=0,H=0,raf=0,last=0;
+const world={shards:[],sparks:[],puffs:[],fx:[]},ctls=new Set(),cmap=new WeakMap(),recs=new Set();
+const center=b=>{const r=b.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,r:r.width/2}};
+const NS='http://www.w3.org/2000/svg';
+function mkCracks(s,bw){const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','-50 -50 100 100');svg.setAttribute('aria-hidden','true');svg.style.cssText=`position:absolute;left:${-bw}px;top:${-bw}px;width:${s}px;height:${s}px;border-radius:50%;pointer-events:none;overflow:hidden`;svg._p=[];
+ const ox=R(-8,8),oy=R(-8,8);
+ for(let i=0;i<8;i++){let a=i/8*6.283+R(-.3,.3),x=ox,y=oy,d=`M${x} ${y}`;for(let k=0;k<5;k++){a+=R(-.5,.5);x+=Math.cos(a)*11;y+=Math.sin(a)*11;d+=`L${x.toFixed(1)} ${y.toFixed(1)}`}
+  for(const[w,col,op]of[[3,'#ffd27a',.7],[1.1,'#4a0610',.9]]){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('pathLength','1');p.setAttribute('fill','none');p.setAttribute('stroke',col);p.setAttribute('stroke-width',w);p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-opacity',op);p.style.strokeDasharray='1 1';p.style.strokeDashoffset='1';p._th=.3+i/8*.6;svg.appendChild(p);svg._p.push(p)}}
+ return svg}
+function ctl(b){let c=cmap.get(b);if(c)return c;const btn=b.matches(BTN),isSvg=b instanceof SVGElement,cs=getComputedStyle(b),rc=b.getBoundingClientRect();
+ c={b,svg:!btn,gen:!btn&&!isSvg,cs,box:cs.boxShadow==='none'?'0 0 0 0 transparent':cs.boxShadow,p:0,last:-9,held:false,gt:null,q:{x:0,v:0},w:{x:0,v:0},ph:R(0,9),sz:isSvg?rc.width:b.offsetWidth,cont:isSvg?b.closest('.p-visual'):btn?(b.closest('.device')||b.closest('.demo-panel')):null};
+ if(isSvg)prep(c,rc);else if(btn){b.style.position='relative';c.cr=mkCracks(c.sz,parseFloat(cs.borderTopWidth)||0);b.appendChild(c.cr)}
+ cmap.set(b,c);ctls.add(c);return c}
+/* SVG 제품 이미지를 파편 텍스처로 래스터화 */
+function toTex(c,url,w,h){const img=new Image();img.onload=()=>{const d=Math.min(2,devicePixelRatio||1),t=document.createElement('canvas');t.width=Math.ceil(w*d);t.height=Math.ceil(h*d);t.getContext('2d').drawImage(img,0,0,t.width,t.height);
+  const t2=document.createElement('canvas');t2.width=t.width;t2.height=t.height;const g=t2.getContext('2d');g.drawImage(t,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(40,12,24,.62)';g.fillRect(0,0,t.width,t.height);c.tx=t;c.t2=t2};img.src=url}
+function prep(c,rc){const s=c.b.cloneNode(true),w=rc.width,h=rc.height;s.setAttribute('xmlns',NS);s.setAttribute('width',w);s.setAttribute('height',h);s.removeAttribute('style');
+ toTex(c,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s)),w,h)}
+/* 일반 HTML 요소(글자·카드 등)를 계산된 스타일 그대로 래스터화 */
+function prepEl(c){const b=c.b,w=b.offsetWidth,h=b.offsetHeight;if(!w||!h||w*h>1.2e6)return;
+ const inl=(s,d)=>{const cs=getComputedStyle(s);let t='';for(const p of cs)t+=p+':'+cs.getPropertyValue(p)+';';d.setAttribute('style',t);for(let i=0;i<s.children.length;i++)inl(s.children[i],d.children[i])};
+ const cl=b.cloneNode(true);inl(b,cl);cl.style.cssText+=`;margin:0;transform:none;filter:none;visibility:visible;opacity:1;position:static;width:${w}px;height:${h}px;box-sizing:border-box`;
+ toTex(c,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject x="0" y="0" width="${w}" height="${h}">${new XMLSerializer().serializeToString(cl)}</foreignObject></svg>`),w,h)}
+function angOf(el){let m=new DOMMatrix();for(let e=el.parentElement;e;e=e.parentElement){const t=getComputedStyle(e).transform;if(t&&t!=='none')m=new DOMMatrix(t).multiply(m)}return Math.atan2(m.b,m.a)}
+function pick(t){if(!t||!t.closest)return null;const s=t.closest(SEL);if(s)return s;
+ if(t.closest('input,textarea,select,option,.toast,[data-nofx]'))return null;
+ let el=t;if(el instanceof SVGElement&&!(el instanceof SVGSVGElement))el=el.ownerSVGElement;
+ while(el&&el!==document.body&&getComputedStyle(el).display==='inline')el=el.parentElement;
+ if(!el||/^(HTML|BODY|MAIN)$/.test(el.tagName))return null;const r=el.getBoundingClientRect();
+ return r.width*r.height>.5*innerWidth*innerHeight||r.width<4||r.height<4?null:el}
+/* 입자 */
+function puff(x,y,k,vx=0,vy=0,sz=1){world.puffs.push({x,y,vx,vy,k,L:k===0?R(.3,.6):k===1?R(1.3,2.4):R(.5,.9),a:0,s0:(k?14:28)*sz,s1:(k===0?R(70,110):k===1?R(60,100):R(28,40))*sz})}
+const spark=(x,y,sp,L)=>{const a=R(0,6.283),s=R(.2,1)*sp;world.sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-sp*.2,L:R(L*.4,L),a:0})};
+const dust=(x,y,m)=>{for(let i=0;i<3;i++)puff(x,y,2,R(-60,60),R(-90,-20),.25+.3*m)};
+/* 파편 생성: 원판을 보로노이 분할 → 강체 */
+function clip(poly,nx,ny,d){const o=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],da=nx*a[0]+ny*a[1]-d,db=nx*b[0]+ny*b[1]-d;if(da<=0)o.push(a);if(da*db<0){const t=da/(da-db);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return o}
+function texture(c,r,sc){const d=Math.ceil(2*r*dpr),t=document.createElement('canvas');t.width=t.height=d;const g=t.getContext('2d');g.scale(d/(2*r),d/(2*r));g.translate(r,r);
+ const ri=r-(parseFloat(c.cs.borderTopWidth)||0)*sc,L=ri*1.393;
+ g.fillStyle=c.cs.borderTopColor;g.beginPath();g.arc(0,0,r,0,7);g.fill();
+ g.save();g.beginPath();g.arc(0,0,ri,0,7);g.clip();
+ let gr=g.createLinearGradient(-.574*L,-.819*L,.574*L,.819*L);gr.addColorStop(0,'#ff5360');gr.addColorStop(1,'#d91e32');g.fillStyle=gr;g.fillRect(-r,-r,2*r,2*r);
+ gr=g.createLinearGradient(0,-ri,0,-ri+9*sc);gr.addColorStop(0,'rgba(255,255,255,.32)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(-r,-ri,2*r,12*sc);g.restore();
+ g.fillStyle='#fff';g.font=`${c.cs.fontWeight} ${parseFloat(c.cs.fontSize)*sc}px ${c.cs.fontFamily}`;g.textAlign='center';g.textBaseline='middle';g.fillText('SOS',0,ri*.03);return t}
+function shatter(o,ang,hw,hh,circ,tx,t2,tw,th,ns){const r=Math.max(hw,hh),n=Math.round(Math.min(22,Math.max(11,r/4.2))),seeds=[];
+ for(let i=0;i<n;i++){const a=i*2.39996+R(0,.5),rr=.95*Math.pow((i+.5)/n,.7)*R(.85,1.1);seeds.push([Math.cos(a)*rr*hw,Math.sin(a)*rr*hh])}
+ const ca=Math.cos(ang),sa=Math.sin(ang);
+ seeds.forEach((si,i)=>{let poly=circ;for(let j=0;j<n&&poly.length>2;j++){if(j===i)continue;const sj=seeds[j],nx=sj[0]-si[0],ny=sj[1]-si[1];poly=clip(poly,nx,ny,nx*(si[0]+sj[0])/2+ny*(si[1]+sj[1])/2)}
+  if(poly.length<3)return;let A=0,gx=0,gy=0;for(let k=0;k<poly.length;k++){const a=poly[k],b=poly[(k+1)%poly.length],cr=a[0]*b[1]-b[0]*a[1];A+=cr;gx+=(a[0]+b[0])*cr;gy+=(a[1]+b[1])*cr}
+  A/=2;if(Math.abs(A)<25)return;gx/=6*A;gy/=6*A;const l=poly.map(p=>[p[0]-gx,p[1]-gy]);let nu=0,de=0;for(let k=0;k<l.length;k++){const a=l[k],b=l[(k+1)%l.length],cr=a[0]*b[1]-b[0]*a[1];nu+=cr*(a[0]*a[0]+a[1]*a[1]+a[0]*b[0]+a[1]*b[1]+b[0]*b[0]+b[1]*b[1]);de+=cr}
+  const dist=Math.hypot(gx,gy)||1,dx=gx/dist,dy=gy/dist,sp=R(750,1450)*(1.15-.5*dist/r)*Math.pow(900/Math.abs(A),.2),wx=gx*ca-gy*sa,wy=gx*sa+gy*ca,vx0=dx*ca-dy*sa,vy0=dx*sa+dy*ca;
+  world.shards.push({x:o.x+wx,y:o.y+wy,vx:vx0*sp+R(-150,150),vy:vy0*sp-R(350,700),a:ang,w:R(-14,14),l,cx:gx,cy:gy,tw,th,t:tx,t2,ns,iI:1/(nu/(6*de)),ph:R(0,6.283),pw:R(-12,12),ax:R(0,3.14),a_:0,fc:0,z:0,sl:0,al:1,age:0,L:4.6})})}
+function blast(o,r){
+ for(let i=0;i<16;i++)puff(o.x+R(-r,r)*.5,o.y+R(-r,r)*.5,0,R(-320,320),R(-470,170),r/70);
+ for(let i=0;i<22;i++)puff(o.x+R(-r,r)*.5,o.y+R(-r,r)*.5,1,R(-220,220),R(-320,80),r/70);
+ for(let i=0;i<70;i++)spark(o.x,o.y,1500,1.2);
+ world.fx.push({k:'r',x:o.x,y:o.y,r,L:.55,a:0,s:260,w:18},{k:'r',x:o.x,y:o.y,r,L:.9,a:0,s:150,w:8},{k:'f',x:o.x,y:o.y,r:r*3.4,L:.18,a:0})}
+function boom(c){const b=c.b,o=center(b),m=getComputedStyle(c.cont||b).transform,mx=m==='none'?new DOMMatrix():new DOMMatrix(m),ang=Math.atan2(mx.b,mx.a),r=b.offsetWidth/2*Math.max(.5,1+c.q.x),circ=[];
+ for(let i=0;i<40;i++)circ.push([Math.cos(i/40*6.283)*r,Math.sin(i/40*6.283)*r]);
+ shatter(o,ang,r,r,circ,texture(c,r,r/(c.sz/2)),null,r,r,0);blast(o,r);
+ b.style.transform=b.style.filter=b.style.boxShadow='';b.classList.add('sosfx-gone');b.setAttribute('aria-disabled','true');
+ c.gt=0;c.p=0;c.held=false;c.q.x=c.q.v=0;kick(c,1.6);ambulance();}
+function boomSvg(c){const b=c.b,o=center(b),rc=b.getBoundingClientRect(),sc=Math.max(.5,1+c.q.x),hw=(c.gen?b.offsetWidth*sc:rc.width)/2,hh=(c.gen?b.offsetHeight*sc:rc.height)/2,ang=c.gen?angOf(b):0;
+ if(c.tx)shatter(o,ang,hw,hh,[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]],c.tx,c.t2,hw,hh,1);
+ blast(o,Math.max(30,Math.min(120,Math.max(hw,hh)*.8)));b.style.transform=b.style.filter='';b.style.visibility='hidden';
+ c.gt=0;c.p=0;c.held=false;c.q.x=c.q.v=0;kick(c,1.2);ambulance()}
+/* 구급차 연출: 왼쪽 등장 → 화면 중앙 정차 → 환자 탑승 → 출발 */
+let amb=0;
+function ambulance(){if(amb||RM.matches)return;amb=1;setTimeout(()=>{
+ const mk=(h,css)=>{const e=document.createElement('div');e.setAttribute('aria-hidden','true');e.style.cssText='position:fixed;left:0;top:0;z-index:131;pointer-events:none;line-height:1;will-change:transform;'+css;e.innerHTML=h;document.body.appendChild(e);return e};
+ let hp=0,dead=0;const car=mk('<span style="display:inline-block;transform:scaleX(-1)">🚑</span>','font-size:56px;transform-origin:50% 100%'),sir=mk('🚨','font-size:26px'),pat=mk('🤕','font-size:38px;opacity:0');
+ car.setAttribute('data-nofx','');car.style.pointerEvents='auto';car.style.cursor='pointer';
+ const boomCar=()=>{dead=1;const r=car.firstChild.getBoundingClientRect(),o={x:r.left+r.width/2,y:r.top+r.height/2},hw=r.width/2,hh=r.height/2,d=Math.min(2,devicePixelRatio||1),t=document.createElement('canvas');t.width=Math.ceil(r.width*d);t.height=Math.ceil(r.height*d);
+  const g=t.getContext('2d');g.scale(d,d);g.translate(r.width/2,r.height/2);g.scale(-1,1);g.font=`${r.height*.82}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('🚑',0,r.height*.04);
+  const t2=document.createElement('canvas');t2.width=t.width;t2.height=t.height;const g2=t2.getContext('2d');g2.drawImage(t,0,0);g2.globalCompositeOperation='source-atop';g2.fillStyle='rgba(40,12,24,.62)';g2.fillRect(0,0,t.width,t.height);
+  shatter(o,0,hw,hh,[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]],t,t2,hw,hh,1);blast(o,60);[car,sir,pat].forEach(e=>e.remove());amb=0;run()};
+ car.addEventListener('click',()=>{if(dead)return;hp+=.25;if(hp>=1)boomCar()});
+ const fy=innerHeight-190,x1=innerWidth/2-28,x0=-100,x2=innerWidth+100,T0=performance.now();
+ (function f(now){if(dead)return;const t=(now-T0)/1000;let x,pitch=0,bob=0,pa=0,px=x1-95,py=0,ps=1;
+  if(t<1.7){const u=t/1.7;x=x0+(x1-x0)*(1-Math.pow(1-u,3));pitch=-3*Math.sin(Math.PI*c01((u-.7)/.3))}
+  else if(t<3.5){x=x1;const u=c01((t-2)/1.1);pa=1;px=x1-95+88*u;py=u<1?-Math.abs(Math.sin(u*14))*9:0;if(t>3.1){ps=c01(1-(t-3.1)/.4);pa=ps}}
+  else{const u=(t-3.5)/1.6;x=x1+(x2-x1)*u*u*u;bob=Math.sin(t*40)*1.2}
+  car.style.transform=`translate(${x+R(-1,1)*hp*4}px,${fy+bob}px) rotate(${pitch}deg) scale(${1+hp*.15})`;car.style.filter=`brightness(${1+hp*.5})`;
+  const red=Math.floor(t*6)%2;sir.style.transform=`translate(${x+14}px,${fy-22+bob}px)`;sir.style.opacity=red?1:.35;sir.style.filter=`drop-shadow(0 0 10px ${red?'#ff3040':'#3a7bff'})`;
+  pat.style.transform=`translate(${px}px,${fy+16+py}px) scale(${ps})`;pat.style.opacity=pa;
+  if(t<5.2)requestAnimationFrame(f);else{[car,sir,pat].forEach(e=>e.remove());amb=0}})(performance.now())},700)}
+function kick(c,m){const k=c.cont;if(!k)return;const s=k._s||(k._s={r:{x:0,v:0},x:{x:0,v:0},y:{x:0,v:0},base:k.classList.contains('device')?-7:0});s.r.v+=R(-1,1)*60*m;s.x.v+=R(-1,1)*260*m;s.y.v+=R(-1,1)*260*m;recs.add(k)}
+/* 버튼 상태(압력 누적·팽창·떨림·균열·열기) */
+function upd(c,dt,t){const b=c.b;if(!b.isConnected){ctls.delete(c);return false}
+ if(c.gt!==null){c.gt+=dt;if(c.gt<2.4&&Math.random()<dt*14*(1-c.gt/2.4)){const o=center(b);puff(o.x+R(-10,10),o.y+R(-6,6),1,R(-15,15),-20,.5)}
+  if(c.gt>3.6){c.gt=null;if(c.svg)b.style.visibility='';else{b.classList.remove('sosfx-gone');b.removeAttribute('aria-disabled');c.cr._p.forEach(p=>p.style.strokeDashoffset='1')}c.q.x=-1;c.q.v=0;c.w.x=c.w.v=0}else return true}
+ if(t-c.last>.55)c.p=Math.max(0,c.p-.22*dt);
+ const p=c.p;spring(c.q,c.held?-.07:p*.16,380,18,dt);spring(c.w,0,520,9,dt);
+ const still=p<.001&&!c.held&&Math.abs(c.q.x)<.002&&Math.abs(c.q.v)<.01&&Math.abs(c.w.x)<.002&&Math.abs(c.w.v)<.01;
+ if(still){b.style.transform=b.style.filter=b.style.boxShadow='';if(c.cr)c.cr._p.forEach(q=>q.style.strokeDashoffset='1');return false}
+ const j=p*p*Math.min(c.sz,160)*.04,tx=(Math.sin(t*53+c.ph)+Math.sin(t*89))*j*.5,ty=(Math.cos(t*61)+Math.sin(t*97+c.ph))*j*.5;
+ b.style.transform=`translate(${tx}px,${ty}px) scale(${Math.max(.01,1+c.q.x+c.w.x)},${Math.max(.01,1+c.q.x-c.w.x)})`;
+ b.style.filter=`brightness(${1+p*.45}) saturate(${1+p*.3})`+(c.svg?` drop-shadow(0 0 ${p*22}px rgba(255,140,60,${p*.9}))`:'');
+ if(!c.svg){b.style.boxShadow=`0 0 ${p*38}px ${p*9}px rgba(255,140,60,${p*.65}),${c.box}`;c.cr._p.forEach(q=>q.style.strokeDashoffset=1-c01((p-q._th)/.22))}
+ if(p>.55||p>.8){const o=center(b);if(p>.55&&Math.random()<dt*(p-.4)*30){const a=R(0,6.283);puff(o.x+Math.cos(a)*o.r*.9,o.y+Math.sin(a)*o.r*.9,2,Math.cos(a)*R(60,160),Math.sin(a)*R(60,160)-60,.4)}
+  if(p>.8&&Math.random()<dt*9){const a=R(0,6.283);spark(o.x+Math.cos(a)*o.r,o.y+Math.sin(a)*o.r,500,.5)}}
+ return true}
+/* 물리 스텝 */
+function hit(s,rx,ry,nx,ny,d,floor){s.x+=nx*d*.5;s.y+=ny*d*.5;
+ const vx=s.vx-s.w*ry,vy=s.vy+s.w*rx,vn=vx*nx+vy*ny;if(vn>=0)return;
+ const e=-vn>120?.38:0,rn=rx*ny-ry*nx,j=-(1+e)*vn/(1+rn*rn*s.iI);
+ s.vx+=j*nx;s.vy+=j*ny;s.w+=s.iI*(rx*j*ny-ry*j*nx);
+ const tx=-ny,ty=nx,vt=vx*tx+vy*ty,rt=rx*ty-ry*tx,jt=Math.max(-.55*j,Math.min(.55*j,-vt/(1+rt*rt*s.iI)));
+ s.vx+=jt*tx;s.vy+=jt*ty;s.w+=s.iI*(rx*jt*ty-ry*jt*tx);
+ if(floor){s.fc=.06;if(-vn>260)dust(s.x+rx,s.y+ry,Math.min(1,-vn/1200))}}
+function stepShards(dt){const fl=H-PAD;
+ for(const s of world.shards){s.age=s.a_+=dt;s.a_=s.age;s.al=c01((s.L-s.age)/.8);if(s.sl)continue;
+  s.vy+=G*dt;const sp=Math.hypot(s.vx,s.vy),k=1-(.25+.0004*sp)*dt;s.vx*=k;s.vy*=k;s.w*=1-.1*dt;
+  s.x+=s.vx*dt;s.y+=s.vy*dt;s.a+=s.w*dt;s.ph+=s.pw*dt;
+  const cs=Math.cos(s.a),sn=Math.sin(s.a);
+  for(const[lx,ly]of s.l){const rx=lx*cs-ly*sn,ry=lx*sn+ly*cs;
+   if(s.y+ry>fl)hit(s,rx,ry,0,-1,s.y+ry-fl,1);
+   if(s.x+rx<0)hit(s,rx,ry,1,0,-(s.x+rx));else if(s.x+rx>W)hit(s,rx,ry,-1,0,s.x+rx-W)}
+  if(s.fc>0){s.fc-=dt;s.pw*=1-6*dt;s.w*=1-4*dt;s.ph+=(Math.round(s.ph/Math.PI)*Math.PI-s.ph)*Math.min(1,10*dt);
+   if(Math.hypot(s.vx,s.vy)<14&&Math.abs(s.w)<.3){if((s.z+=dt)>.35){s.sl=1;s.vx=s.vy=s.w=s.pw=0;s.ph=Math.round(s.ph/Math.PI)*Math.PI}}else s.z=0}}}
+function stepParts(dt){const fl=H-PAD;
+ for(const p of world.puffs){p.a+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const d=1-2.4*dt;p.vx*=d;p.vy=p.vy*d-(p.k===0?160:70)*dt}
+ for(const s of world.sparks){s.a+=dt;s.vy+=G*.7*dt;const d=1-1.2*dt;s.vx*=d;s.vy*=d;s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.y>fl){s.y=fl;s.vy*=-.4;s.vx*=.7}}
+ for(const f of world.fx)f.a+=dt;
+ for(const k in world)world[k]=world[k].filter(o=>o.a<(o.L||99)&&(k!=='shards'||o.age<o.L))}
+/* 렌더 */
+function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ for(const p of world.puffs){const t=p.a/p.L,sz=p.s0+(p.s1-p.s0)*(1-(1-t)*(1-t)),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,sz);
+  if(p.k===0){cx.globalCompositeOperation='lighter';g.addColorStop(0,`rgba(255,225,150,${.9*(1-t)})`);g.addColorStop(.5,`rgba(255,110,40,${.5*(1-t)})`);g.addColorStop(1,'rgba(255,60,20,0)')}
+  else{cx.globalCompositeOperation='source-over';const c=p.k===1?'58,60,68':'235,240,250',a=(p.k===1?.5:.32)*Math.pow(1-t,1.4);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`)}
+  cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,sz,0,7);cx.fill()}
+ cx.globalCompositeOperation='source-over';
+ for(const s of world.shards){const c=Math.cos(s.ph);cx.save();cx.globalAlpha=s.al;cx.translate(s.x,s.y);cx.rotate(s.a+s.ax);cx.scale(1,Math.abs(c)<.04?.04:c);cx.rotate(-s.ax);
+  cx.beginPath();s.l.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.closePath();
+  if(c>0){cx.save();cx.clip();cx.drawImage(s.t,-s.cx-s.tw,-s.cy-s.th,2*s.tw,2*s.th);
+   if(s.age<.7&&!s.ns){cx.globalCompositeOperation='lighter';cx.fillStyle=`rgba(255,120,40,${.5*(1-s.age/.7)})`;cx.fillRect(-s.tw,-s.th,2*s.tw,2*s.th)}cx.restore()}
+  else if(s.t2){cx.save();cx.clip();cx.drawImage(s.t2,-s.cx-s.tw,-s.cy-s.th,2*s.tw,2*s.th);cx.restore()}else{cx.fillStyle='#5a1822';cx.fill()}
+  if(!s.ns){cx.fillStyle=`rgba(0,0,0,${(1-Math.abs(c))*.4})`;cx.fill();cx.lineWidth=1;cx.strokeStyle='rgba(255,225,228,.5)';cx.stroke()}cx.restore()}
+ cx.globalCompositeOperation='lighter';cx.lineCap='round';cx.lineWidth=1.8;
+ for(const s of world.sparks){const t=1-s.a/s.L;cx.strokeStyle=`rgba(255,${150+100*t|0},${60+60*t|0},${t})`;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x-s.vx*.022,s.y-s.vy*.022);cx.stroke()}
+ for(const f of world.fx){const t=f.a/f.L;
+  if(f.k==='r'){cx.lineWidth=f.w*(1-t)+1;cx.strokeStyle=`rgba(255,215,170,${.6*(1-t)})`;cx.beginPath();cx.arc(f.x,f.y,f.r+f.s*(1-Math.pow(1-t,3)),0,7);cx.stroke()}
+  else{const rr=f.r*(.6+.4*t),g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,rr),a=Math.pow(1-t,2);g.addColorStop(0,`rgba(255,255,235,${a})`);g.addColorStop(.35,`rgba(255,190,90,${a*.7})`);g.addColorStop(1,'rgba(255,80,40,0)');cx.fillStyle=g;cx.beginPath();cx.arc(f.x,f.y,rr,0,7);cx.fill()}}
+ cx.globalCompositeOperation='source-over'}
+function sizeCanvas(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr}
+function ensureCanvas(){if(cv)return;cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:130';document.body.appendChild(cv);cx=cv.getContext('2d');sizeCanvas()}
+addEventListener('resize',()=>{if(cv)sizeCanvas()});
+/* 루프 */
+function run(){if(!raf){last=0;raf=requestAnimationFrame(tick)}}
+function tick(ts){raf=0;const t=ts/1000,dt=last?Math.min(t-last,1/30):1/60;last=t;let act=false;
+ ctls.forEach(c=>{if(upd(c,dt,t))act=true});
+ recs.forEach(k=>{const s=k._s;spring(s.r,0,140,8,dt);spring(s.x,0,120,10,dt);spring(s.y,0,120,10,dt);
+  if([s.r,s.x,s.y].every(q=>Math.abs(q.x)<.01&&Math.abs(q.v)<.05)){k.style.transform='';recs.delete(k)}
+  else{k.style.transform=`rotate(${s.base+s.r.x}deg) translate(${s.x.x}px,${s.y.x}px)`;act=true}});
+ if(Object.values(world).some(a=>a.length)){ensureCanvas();for(let i=0;i<4;i++)stepShards(dt/4);stepParts(dt);draw();act=true}
+ else if(cv){cv.remove();cv=null}
+ if(act)raf=requestAnimationFrame(tick)}
+/* 입력 */
+const find=e=>pick(e.target);
+document.addEventListener('click',e=>{const b=find(e);if(!b)return;const c=ctl(b);
+ if(c.gt!==null){e.stopPropagation();e.preventDefault();return}
+ if(RM.matches)return;
+ c.last=performance.now()/1000;c.p+=.11;c.q.v+=2.1;c.w.v+=R(-1.2,1.2);kick(c,.15+c.p*.5);
+ if(c.gen&&!c.pr&&c.p>=.4){c.pr=1;prepEl(c)}if(c.p>=1)(c.svg?boomSvg:boom)(c);run()},true);
+document.addEventListener('pointerdown',e=>{const b=find(e);if(!b||RM.matches)return;const c=ctl(b);if(c.gt===null){c.held=true;run()}},true);
+['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,()=>ctls.forEach(c=>c.held=false),true));
+})();
+</script>
+<script>
+
+/* ===== 스크롤 연동(scrub) 애니메이션: 스크롤 위치 = 재생 위치 ===== */
+(()=>{
+const g=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion: reduce)'),cl=v=>Math.max(0,Math.min(1,v)),sg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>t*t*(3-2*t);
+const trk=g('stTrail'),L=trk.getTotalLength(),dot=g('stDot'),rings=[...g('stRings').children],track=g('stTrack'),dots=[...g('stDots').children];
+const CAP=[['01','버튼 하나로 시작','위급한 순간, 말 대신 SOS 버튼 하나면 충분합니다.'],['02','신호가 즉시 전달','사전에 지정한 보호자에게 위치와 함께 요청이 전송됩니다.'],['03','말없이 주고받는 소통','선택형 응답으로 상황을 정확하게 전달하고 안내를 받습니다.'],['04','도움이 이어집니다','전달된 정보를 바탕으로 도움이 더 빠르게 이어지도록 돕습니다. (연출 화면)']];
+let target=0,cur=0,raf=0,idx=-1;
+const T=(id,s)=>g(id).setAttribute('transform',s),O=(id,v)=>g(id).setAttribute('opacity',v);
+function pop(id,t,dy=14){T(id,`translate(0 ${(1-t)*dy})`);O(id,t)}
+function render(p){
+ T('stSky',`translate(${-p*90} 0)`);
+ const a=ez(sg(p,0,.1));T('stP1',`translate(0 ${(1-a)*50})`);O('stP1',a);T('stP2',`translate(0 ${(1-a)*50})`);O('stP2',a);
+ const press=sg(p,.2,.26),k=1+.06*Math.sin(p*70)*(1-press)-.14*Math.sin(Math.PI*press);T('stSos',`translate(200 290) scale(${k})`);
+ rings.forEach((r,i)=>{const t=sg(p,.25+i*.05,.5+i*.02);r.setAttribute('r',30+t*170);r.setAttribute('opacity',t>0?(1-t)*.7:0)});
+ const s=ez(sg(p,.3,.5));trk.style.strokeDasharray=L;trk.style.strokeDashoffset=L*(1-s);
+ const pt=trk.getPointAtLength(s*L);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);dot.setAttribute('opacity',s>0&&s<1?1:0);
+ const bd=ez(sg(p,.48,.56));T('stBadge',`translate(875 170) scale(${bd}) translate(-875 -170)`);O('stBadge',bd>0?1:0);
+ pop('stB1',ez(sg(p,.52,.58)));pop('stB2',ez(sg(p,.62,.68)));pop('stB3',ez(sg(p,.7,.76)));
+ const m=ez(sg(p,.76,.95)),x=-110+310*m;T('stAmb',`translate(${x} 398)`);
+ g('stSiren').setAttribute('opacity',p>.76&&p<1?(Math.floor(p*90)%2?1:.3):0);O('stOk',ez(sg(p,.95,1)));
+ const i=p<.25?0:p<.5?1:p<.75?2:3;
+ if(i!==idx){idx=i;const c=g('stCap');c.classList.add('sw');setTimeout(()=>{g('capNo').textContent=CAP[i][0]+' / 04';g('capT').textContent=CAP[i][1];g('capD').textContent=CAP[i][2];c.classList.remove('sw')},idx===0&&!c._i?0:160);c._i=1;dots.forEach((d,j)=>d.classList.toggle('on',j===i))}
+ g('stBar').style.width=p*100+'%';g('stHint').style.opacity=p>.03?0:1}
+function loop(){raf=0;const r=track.getBoundingClientRect(),tot=track.offsetHeight-innerHeight;target=RM.matches?1:cl(-r.top/tot);
+ cur+=(target-cur)*.14;if(Math.abs(target-cur)<.0004)cur=target;render(cur);if(cur!==target)raf=requestAnimationFrame(loop)}
+/* 섹션 등장 + 히어로 패럴랙스: 스크롤 위치에 비례(되감기 가능) */
+const revs=[...document.querySelectorAll('.section-head,.feature,.value,.timeline-item,.business-card,.contact-info,.faq details')];
+revs.forEach(el=>{el.classList.add('scrub');el._i=[...el.parentNode.children].indexOf(el)%3});
+const dw=document.querySelector('.device-wrap'),halo=document.querySelector('.halo');let rr=0;
+function reveal(){rr=0;const vh=innerHeight,y=scrollY;
+ const rs=revs.map(el=>el.getBoundingClientRect().top);
+ revs.forEach((el,n)=>{const t=RM.matches?1:ez(cl((vh*.97-rs[n]-el._i*26)/(vh*.36)));
+  if(t>=.999){if(el._s){el.style.translate='';el.style.opacity='';el._s=0}}else{el._s=1;el.style.translate=`0 ${(1-t)*56}px`;el.style.opacity=t}});
+ if(dw&&!RM.matches){dw.style.translate=`0 ${Math.min(y,900)*.14}px`;if(halo)halo.style.scale=1+Math.min(y,900)/1800}}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(loop);if(!rr)rr=requestAnimationFrame(reveal)};
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick();
+})();
+</script>
+</body>
+</html>
